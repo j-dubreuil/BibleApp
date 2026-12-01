@@ -1,0 +1,46 @@
+[
+  {
+    "id": "LSG", "corpus": "bible",
+    "name": "Louis Segond 1910", "language": "fr",
+    "license": "Domaine public — eBible.org",
+    "source": "sources/fraLSG_vpl.zip"
+  },
+  {
+    "id": "WEB", "corpus": "bible",
+    "name": "World English Bible", "language": "en",
+    "license": "Domaine public — eBible.org",
+    "source": "sources/eng-web_vpl.zip"
+  },
+  {
+    "id": "VUC", "corpus": "bible",
+    "name": "Vulgata Clementina", "language": "la",
+    "license": "Domaine public — eBible.org",
+    "source": "sources/latVUC_vpl.zip"
+  },
+  {
+    "id": "HBO", "corpus": "torah",
+    "name": "Torah — hébreu (Codex de Leningrad)", "language": "he", "direction": "rtl",
+    "license": "Westminster Leningrad Codex, domaine public — eBible.org",
+    "source": "sources/hboWLC_vpl.zip",
+    "books": ["GEN", "EXO", "LEV", "NUM", "DEU"]
+  },
+  {
+    "id": "JPS", "corpus": "torah",
+    "name": "Torah — JPS 1917 (anglais)", "language": "en",
+    "license": "Jewish Publication Society 1917, domaine public — eBible.org",
+    "source": "sources/engjps_vpl.zip",
+    "books": ["GEN", "EXO", "LEV", "NUM", "DEU"]
+  },
+  {
+    "id": "QAR", "corpus": "quran", "format": "tanzil",
+    "name": "Coran — arabe", "language": "ar", "direction": "rtl",
+    "license": "Tanzil Quran Text, © Tanzil Project, licence CC BY 3.0, texte non modifié — tanzil.net",
+    "source": "sources/quran-simple.txt"
+  },
+  {
+    "id": "QPK", "corpus": "quran", "format": "tanzil", "optional": true,
+    "name": "Coran — Pickthall 1930 (anglais)", "language": "en",
+    "license": "M. Pickthall, The Meaning of the Glorious Koran (1930), domaine public — fichier Tanzil (usage non commercial)",
+    "source": "sources/en.pickthall.txt"
+  }
+]

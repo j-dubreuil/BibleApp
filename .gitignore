@@ -1,0 +1,9 @@
+# Textes sources téléchargés (à récupérer soi-même, voir README)
+data-tools/sources/*
+!data-tools/sources/.gitkeep
+# Base générée (plusieurs dizaines de Mo)
+*.sqlite
+__pycache__/
+.DS_Store
+xcuserdata/
+DerivedData/

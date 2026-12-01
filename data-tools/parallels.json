@@ -1,0 +1,212 @@
+{
+  "_lisez_moi": [
+    "Passages parallèles entre la Bible, la Torah et le Coran.",
+    "Références Bible et Torah : code USFM du livre + chapitre:verset, en numérotation « standard » (celle de la Louis Segond / WEB).",
+    "L'app convertit elle-même vers la numérotation hébraïque quand la traduction de la Torah l'utilise.",
+    "Références Coran : Q sourate:verset (ex. « Q 12:4-18 »).",
+    "Pour un passage de Genèse à Deutéronome, la Torah s'affiche automatiquement au même endroit : inutile de le répéter dans « torah ».",
+    "kind : parallel = même récit ou même thème ; quote = citation ou renvoi explicite ; divergence = récits qui s'opposent sur un point.",
+    "Ce fichier est une base de départ : à faire relire, compléter ou corriger avant publication."
+  ],
+  "parallels": [
+    {"id": "creation", "kind": "parallel",
+     "theme": {"fr": "La création du monde", "en": "The creation of the world"},
+     "note": {"fr": "Création des cieux et de la terre en six jours dans les deux textes.", "en": "Heavens and earth created in six days in both texts."},
+     "bible": ["GEN 1:1-2:3"], "quran": ["Q 7:54", "Q 41:9-12", "Q 21:30"]},
+
+    {"id": "adam", "kind": "parallel",
+     "theme": {"fr": "Adam, le jardin et la faute", "en": "Adam, the garden and the fall"},
+     "note": {"fr": "Le Coran ne nomme pas la femme d'Adam et place le refus d'Iblis de se prosterner au début du récit.", "en": "The Quran does not name Adam's wife and opens with Iblis refusing to bow."},
+     "bible": ["GEN 2:4-3:24"], "quran": ["Q 2:30-39", "Q 7:11-27", "Q 20:115-123"]},
+
+    {"id": "cain-abel", "kind": "parallel",
+     "theme": {"fr": "Caïn et Abel", "en": "Cain and Abel"},
+     "note": {"fr": "Le Coran parle des « deux fils d'Adam » sans les nommer.", "en": "The Quran speaks of \"the two sons of Adam\" without naming them."},
+     "bible": ["GEN 4:1-16"], "quran": ["Q 5:27-32"]},
+
+    {"id": "noah", "kind": "parallel",
+     "theme": {"fr": "Noé et le déluge", "en": "Noah and the flood"},
+     "note": {"fr": "Dans le Coran, un fils de Noé refuse de monter dans l'arche et périt.", "en": "In the Quran, one of Noah's sons refuses to board the ark and perishes."},
+     "bible": ["GEN 6:5-9:17"], "quran": ["Q 11:25-49", "Q 23:23-30", "Q 71:1-28"]},
+
+    {"id": "abraham-guests", "kind": "parallel",
+     "theme": {"fr": "Les visiteurs d'Abraham", "en": "Abraham's visitors"},
+     "note": {"fr": "Annonce de la naissance d'Isaac ; la femme d'Abraham rit dans les deux récits.", "en": "Announcement of Isaac's birth; Abraham's wife laughs in both accounts."},
+     "bible": ["GEN 18:1-15"], "quran": ["Q 11:69-73", "Q 15:51-56", "Q 51:24-30"]},
+
+    {"id": "lot", "kind": "parallel",
+     "theme": {"fr": "Lot et la destruction de Sodome", "en": "Lot and the destruction of Sodom"},
+     "note": {"fr": "", "en": ""},
+     "bible": ["GEN 19:1-29"], "quran": ["Q 11:77-83", "Q 15:57-77", "Q 26:160-175"]},
+
+    {"id": "sacrifice", "kind": "parallel",
+     "theme": {"fr": "Le sacrifice du fils d'Abraham", "en": "The sacrifice of Abraham's son"},
+     "note": {"fr": "La Genèse nomme Isaac ; le Coran ne nomme pas le fils, que la tradition musulmane identifie le plus souvent à Ismaël.", "en": "Genesis names Isaac; the Quran does not name the son, whom Muslim tradition most often identifies as Ishmael."},
+     "bible": ["GEN 22:1-19"], "quran": ["Q 37:99-113"]},
+
+    {"id": "joseph-brothers", "kind": "parallel",
+     "theme": {"fr": "Joseph vendu par ses frères", "en": "Joseph sold by his brothers"},
+     "note": {"fr": "La sourate 12 raconte toute l'histoire de Joseph.", "en": "Surah 12 tells the whole story of Joseph."},
+     "bible": ["GEN 37:1-36"], "quran": ["Q 12:4-22"]},
+
+    {"id": "joseph-potiphar", "kind": "parallel",
+     "theme": {"fr": "Joseph et la femme de son maître", "en": "Joseph and his master's wife"},
+     "note": {"fr": "", "en": ""},
+     "bible": ["GEN 39:1-23"], "quran": ["Q 12:23-35"]},
+
+    {"id": "joseph-dreams", "kind": "parallel",
+     "theme": {"fr": "Joseph explique les rêves de Pharaon", "en": "Joseph interprets Pharaoh's dreams"},
+     "note": {"fr": "Les sept vaches grasses et les sept vaches maigres dans les deux textes.", "en": "Seven fat and seven lean cows in both texts."},
+     "bible": ["GEN 40:1-41:57"], "quran": ["Q 12:36-57"]},
+
+    {"id": "joseph-reunion", "kind": "parallel",
+     "theme": {"fr": "Joseph retrouve ses frères et son père", "en": "Joseph reunited with his brothers and father"},
+     "note": {"fr": "", "en": ""},
+     "bible": ["GEN 42:1-47:12"], "quran": ["Q 12:58-101"]},
+
+    {"id": "moses-birth", "kind": "parallel",
+     "theme": {"fr": "Naissance de Moïse, sauvé des eaux", "en": "Birth of Moses, saved from the water"},
+     "note": {"fr": "La Bible parle de la fille de Pharaon, le Coran de la femme de Pharaon.", "en": "The Bible mentions Pharaoh's daughter, the Quran Pharaoh's wife."},
+     "bible": ["EXO 2:1-10"], "quran": ["Q 28:7-13", "Q 20:38-40"]},
+
+    {"id": "moses-midian", "kind": "parallel",
+     "theme": {"fr": "Moïse s'enfuit à Madian", "en": "Moses flees to Midian"},
+     "note": {"fr": "", "en": ""},
+     "bible": ["EXO 2:11-22"], "quran": ["Q 28:15-28"]},
+
+    {"id": "burning-bush", "kind": "parallel",
+     "theme": {"fr": "Le buisson ardent", "en": "The burning bush"},
+     "note": {"fr": "Appel de Moïse, bâton changé en serpent, main devenue blanche.", "en": "Moses' call, staff turned into a serpent, hand turned white."},
+     "bible": ["EXO 3:1-4:17"], "quran": ["Q 20:9-36", "Q 27:7-12", "Q 28:29-35"]},
+
+    {"id": "magicians", "kind": "parallel",
+     "theme": {"fr": "Moïse face aux magiciens de Pharaon", "en": "Moses before Pharaoh's magicians"},
+     "note": {"fr": "Dans le Coran, les magiciens finissent par croire au Dieu de Moïse.", "en": "In the Quran, the magicians come to believe in the God of Moses."},
+     "bible": ["EXO 7:8-13"], "quran": ["Q 7:103-126", "Q 20:56-73", "Q 26:30-51"]},
+
+    {"id": "plagues", "kind": "parallel",
+     "theme": {"fr": "Les plaies d'Égypte", "en": "The plagues of Egypt"},
+     "note": {"fr": "", "en": ""},
+     "bible": ["EXO 7:14-11:10"], "quran": ["Q 7:130-135"]},
+
+    {"id": "sea", "kind": "parallel",
+     "theme": {"fr": "La traversée de la mer", "en": "Crossing the sea"},
+     "note": {"fr": "", "en": ""},
+     "bible": ["EXO 14:1-31"], "quran": ["Q 26:52-68", "Q 20:77-79", "Q 10:90-92"]},
+
+    {"id": "manna", "kind": "parallel",
+     "theme": {"fr": "La manne et les cailles", "en": "Manna and quails"},
+     "note": {"fr": "", "en": ""},
+     "bible": ["EXO 16:1-36"], "quran": ["Q 2:57", "Q 7:160", "Q 20:80-81"]},
+
+    {"id": "water-rock", "kind": "parallel",
+     "theme": {"fr": "L'eau jaillie du rocher", "en": "Water from the rock"},
+     "note": {"fr": "Le Coran mentionne douze sources, une par tribu.", "en": "The Quran mentions twelve springs, one per tribe."},
+     "bible": ["EXO 17:1-7"], "quran": ["Q 2:60", "Q 7:160"]},
+
+    {"id": "commandments", "kind": "parallel",
+     "theme": {"fr": "Les commandements", "en": "The commandments"},
+     "note": {"fr": "Rapprochement thématique : une liste d'interdits et de devoirs dans les deux textes.", "en": "Thematic parallel: a list of prohibitions and duties in both texts."},
+     "bible": ["EXO 20:1-17", "DEU 5:6-21", "MAT 19:16-19"], "torah": ["EXO 20:1-17"], "quran": ["Q 6:151-153", "Q 17:22-39"]},
+
+    {"id": "golden-calf", "kind": "parallel",
+     "theme": {"fr": "Le veau d'or", "en": "The golden calf"},
+     "note": {"fr": "Le Coran attribue la fabrication du veau au « Samiri », et non à Aaron.", "en": "The Quran attributes the calf to \"the Samiri\", not to Aaron."},
+     "bible": ["EXO 32:1-35"], "quran": ["Q 20:83-98", "Q 7:148-154", "Q 2:51-54"]},
+
+    {"id": "eye-for-eye", "kind": "quote",
+     "theme": {"fr": "Œil pour œil", "en": "An eye for an eye"},
+     "note": {"fr": "Le Coran cite explicitement cette loi comme prescrite dans la Torah.", "en": "The Quran explicitly cites this law as prescribed in the Torah."},
+     "bible": ["EXO 21:23-25", "LEV 24:19-20", "MAT 5:38-42"], "torah": ["EXO 21:23-25"], "quran": ["Q 5:45"]},
+
+    {"id": "spies", "kind": "parallel",
+     "theme": {"fr": "Le refus d'entrer en Terre promise", "en": "Refusal to enter the promised land"},
+     "note": {"fr": "Quarante ans d'errance dans le désert dans les deux textes.", "en": "Forty years of wandering in both texts."},
+     "bible": ["NUM 13:1-14:38"], "quran": ["Q 5:20-26"]},
+
+    {"id": "korah", "kind": "parallel",
+     "theme": {"fr": "Coré englouti par la terre", "en": "Korah swallowed by the earth"},
+     "note": {"fr": "Dans le Coran, Qarun est puni pour son orgueil et sa richesse.", "en": "In the Quran, Qarun is punished for his pride and wealth."},
+     "bible": ["NUM 16:1-35"], "quran": ["Q 28:76-82"]},
+
+    {"id": "one-god", "kind": "parallel",
+     "theme": {"fr": "L'unicité de Dieu", "en": "The oneness of God"},
+     "note": {"fr": "", "en": ""},
+     "bible": ["DEU 6:4-9", "MRK 12:28-34"], "torah": ["DEU 6:4-5"], "quran": ["Q 112:1-4", "Q 2:163"]},
+
+    {"id": "greatest-commandment", "kind": "quote",
+     "theme": {"fr": "Le plus grand commandement", "en": "The greatest commandment"},
+     "note": {"fr": "Jésus cite le Deutéronome et le Lévitique.", "en": "Jesus quotes Deuteronomy and Leviticus."},
+     "bible": ["MAT 22:34-40", "LUK 10:25-28"], "torah": ["DEU 6:5", "LEV 19:18"], "quran": []},
+
+    {"id": "bread-alone", "kind": "quote",
+     "theme": {"fr": "L'homme ne vivra pas de pain seulement", "en": "Man shall not live by bread alone"},
+     "note": {"fr": "Jésus cite le Deutéronome lors de la tentation au désert.", "en": "Jesus quotes Deuteronomy during the temptation in the desert."},
+     "bible": ["MAT 4:1-11", "LUK 4:1-13"], "torah": ["DEU 8:3", "DEU 6:13", "DEU 6:16"], "quran": []},
+
+    {"id": "david-goliath", "kind": "parallel",
+     "theme": {"fr": "David et Goliath", "en": "David and Goliath"},
+     "note": {"fr": "Le Coran y associe une épreuve de l'eau qui rappelle l'histoire de Gédéon (Juges 7).", "en": "The Quran adds a water test reminiscent of Gideon's story (Judges 7)."},
+     "bible": ["1SA 17:1-54", "JDG 7:4-7"], "quran": ["Q 2:246-251"]},
+
+    {"id": "solomon-sheba", "kind": "parallel",
+     "theme": {"fr": "Salomon et la reine de Saba", "en": "Solomon and the Queen of Sheba"},
+     "note": {"fr": "", "en": ""},
+     "bible": ["1KI 10:1-13", "2CH 9:1-12"], "quran": ["Q 27:20-44"]},
+
+    {"id": "elijah", "kind": "parallel",
+     "theme": {"fr": "Élie contre le culte de Baal", "en": "Elijah against the worship of Baal"},
+     "note": {"fr": "", "en": ""},
+     "bible": ["1KI 18:17-40"], "quran": ["Q 37:123-132"]},
+
+    {"id": "jonah", "kind": "parallel",
+     "theme": {"fr": "Jonas et le grand poisson", "en": "Jonah and the great fish"},
+     "note": {"fr": "", "en": ""},
+     "bible": ["JON 1:1-4:11"], "quran": ["Q 37:139-148", "Q 21:87-88", "Q 10:98"]},
+
+    {"id": "job", "kind": "parallel",
+     "theme": {"fr": "L'épreuve de Job", "en": "The trial of Job"},
+     "note": {"fr": "", "en": ""},
+     "bible": ["JOB 1:1-2:13", "JOB 42:10-17"], "quran": ["Q 21:83-84", "Q 38:41-44"]},
+
+    {"id": "inherit-earth", "kind": "quote",
+     "theme": {"fr": "Les justes hériteront la terre", "en": "The righteous shall inherit the earth"},
+     "note": {"fr": "Le Coran renvoie ici aux Psaumes (Zabur). Dans la Vulgate, ce psaume porte le numéro 36.", "en": "The Quran refers here to the Psalms (Zabur). In the Vulgate this psalm is numbered 36."},
+     "bible": ["PSA 37:29", "MAT 5:5"], "quran": ["Q 21:105"]},
+
+    {"id": "zechariah", "kind": "parallel",
+     "theme": {"fr": "L'annonce faite à Zacharie", "en": "The announcement to Zechariah"},
+     "note": {"fr": "Naissance de Jean (Yahya) annoncée à un père âgé ; Zacharie reste muet un temps dans les deux récits.", "en": "Birth of John (Yahya) announced to an old father; Zechariah is unable to speak for a time in both accounts."},
+     "bible": ["LUK 1:5-25", "LUK 1:57-80"], "quran": ["Q 19:2-15", "Q 3:38-41"]},
+
+    {"id": "annunciation", "kind": "parallel",
+     "theme": {"fr": "L'annonciation à Marie", "en": "The annunciation to Mary"},
+     "note": {"fr": "", "en": ""},
+     "bible": ["LUK 1:26-38"], "quran": ["Q 19:16-21", "Q 3:42-47"]},
+
+    {"id": "nativity", "kind": "parallel",
+     "theme": {"fr": "La naissance de Jésus", "en": "The birth of Jesus"},
+     "note": {"fr": "Les Évangiles situent la naissance à Bethléem ; le Coran la décrit au pied d'un palmier.", "en": "The Gospels place the birth in Bethlehem; the Quran describes it beneath a palm tree."},
+     "bible": ["MAT 1:18-25", "LUK 2:1-20"], "quran": ["Q 19:22-34"]},
+
+    {"id": "jesus-miracles", "kind": "parallel",
+     "theme": {"fr": "Les miracles de Jésus", "en": "The miracles of Jesus"},
+     "note": {"fr": "Guérison des aveugles et des lépreux, résurrection des morts.", "en": "Healing the blind and lepers, raising the dead."},
+     "bible": ["LUK 7:18-23", "MAT 11:2-6"], "quran": ["Q 3:49", "Q 5:110"]},
+
+    {"id": "table", "kind": "parallel",
+     "theme": {"fr": "Le repas avec les disciples", "en": "The meal with the disciples"},
+     "note": {"fr": "Rapprochement proposé par certains commentateurs entre la « table servie » de la sourate 5 et les repas des Évangiles.", "en": "Some commentators connect the \"table spread\" of Surah 5 with the Gospel meals."},
+     "bible": ["MAT 26:20-29", "LUK 22:14-20"], "quran": ["Q 5:112-115"]},
+
+    {"id": "crucifixion", "kind": "divergence",
+     "theme": {"fr": "La crucifixion", "en": "The crucifixion"},
+     "note": {"fr": "Les Évangiles racontent la crucifixion de Jésus ; le Coran affirme qu'il n'a été ni tué ni crucifié.", "en": "The Gospels narrate Jesus' crucifixion; the Quran states that he was neither killed nor crucified."},
+     "bible": ["MAT 27:32-56", "MRK 15:21-41", "LUK 23:26-49", "JHN 19:16-37"], "quran": ["Q 4:157-158"]},
+
+    {"id": "camel-needle", "kind": "parallel",
+     "theme": {"fr": "Le chameau et le trou d'une aiguille", "en": "The camel and the eye of a needle"},
+     "note": {"fr": "La même image dans les deux textes.", "en": "The same image in both texts."},
+     "bible": ["MAT 19:23-26", "MRK 10:23-27", "LUK 18:24-27"], "quran": ["Q 7:40"]}
+  ]
+}

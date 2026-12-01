@@ -1,0 +1,131 @@
+# App Bible — version 2 : lecture, recherche et comparaison avec la Torah et le Coran
+
+App iOS en SwiftUI pour lire la Bible en français, anglais et latin, la parcourir et y faire des recherches. Elle permet aussi de **comparer une sélection de versets avec la Torah et le Coran**. Tout fonctionne hors ligne, sans bibliothèque externe.
+
+## Les textes
+
+| Corpus | Texte | Code | Source | Droits |
+|--------|-------|------|--------|--------|
+| Bible | Louis Segond 1910 (français) | LSG | eBible.org `fraLSG` | Domaine public |
+| Bible | World English Bible (anglais) | WEB | eBible.org `eng-web` | Domaine public |
+| Bible | Vulgate clémentine (latin) | VUC | eBible.org `latVUC` | Domaine public |
+| Torah | Texte hébreu, Codex de Leningrad | HBO | eBible.org `hboWLC` | Domaine public |
+| Torah | JPS 1917 (traduction juive anglaise) | JPS | eBible.org `engjps` | Domaine public |
+| Coran | Texte arabe vérifié | QAR | tanzil.net (« Simple ») | CC BY 3.0 : citer Tanzil, lien vers tanzil.net, texte non modifié |
+| Coran | Pickthall 1930 (anglais) | QPK | tanzil.net/trans `en.pickthall` | Traduction du domaine public ; **fichier Tanzil réservé à un usage non commercial** |
+
+Pour la Torah, seuls les cinq livres (Genèse à Deutéronome) sont importés.
+
+> **Si l'app devient payante ou affiche de la publicité :** retirez `en.pickthall.txt` du dossier `sources` (l'entrée QPK est marquée `optional`), ou remplacez-le par une autre transcription de Pickthall. Le reste de l'app fonctionne sans changement, en arabe seul.
+
+> **Français pour le Coran :** la seule traduction libre de droits est celle de Kasimirski (1840). Il n'en existe pas de fichier verset par verset prêt à l'emploi. Dès que vous en avez un au format `sourate|verset|texte`, ajoutez une entrée dans `translations.json` (`"corpus": "quran", "format": "tanzil", "language": "fr"`).
+
+## Fonctionnalités
+
+**Lecture et recherche (v1)**
+- Lecture chapitre par chapitre, navigation par livre, choix de la traduction, taille du texte.
+- Recherche plein texte sans tenir compte des accents ni des ligatures, ou par expression exacte entre guillemets.
+
+**Comparaison (v2)**
+- **Sélection** : touchez un ou plusieurs versets dans le lecteur. Une barre apparaît en bas avec **Comparer**, **Copier** et **Annuler**.
+- **Écran Comparer**, onglet **Torah** :
+  - pour une sélection entre Genèse et Deutéronome, le même passage s'affiche en hébreu et en anglais (JPS). L'app convertit automatiquement la numérotation quand elle diffère : Genèse 31:55 en Louis Segond correspond à Genèse 32:1 en hébreu ;
+  - pour d'autres sélections, ce sont les passages de la Torah cités ou liés (ex. Matthieu 22 renvoie à Deutéronome 6:5).
+- **Écran Comparer**, onglet **Coran** : les passages parallèles répertoriés, en arabe et en anglais.
+- **Recherche par mots**, en bas de chaque onglet :
+  - l'app repère les noms propres de la sélection (Moïse, Noé, Marie, Joseph…), dans les trois langues, Vulgate déclinée comprise (*Moysi*, *Moysen*) ;
+  - elle les cherche dans le Coran (Pickthall) ou la Torah (JPS) ;
+  - chaque nom peut être activé ou désactivé ;
+  - on peut aussi saisir ses propres mots, en anglais, en arabe ou en hébreu, sans les voyelles (« بسم » trouve « بِسْمِ »).
+- **Pastilles de thèmes** sous le titre du chapitre, quand il contient un passage répertorié (ex. Genèse 6 → « Noé et le déluge »).
+- **Onglet Parallèles** : les 40 thèmes, chacun avec ses passages de la Bible, de la Torah et du Coran, et un bouton « Lire dans la Bible ». L'onglet contient aussi l'écran **Sources et licences**, qui fournit l'attribution exigée par Tanzil.
+
+## Les passages parallèles (`data-tools/parallels.json`)
+
+40 thèmes de départ : Création, Adam, Caïn et Abel, Noé, Abraham, Lot, Joseph (4 épisodes), Moïse (9 épisodes), commandements, veau d'or, David et Goliath, Salomon et la reine de Saba, Élie, Jonas, Job, Zacharie, Annonciation, Nativité, miracles de Jésus, crucifixion, etc.
+
+Chaque thème indique sa nature :
+- **Parallèle** : même récit ou même thème.
+- **Citation** : renvoi explicite, par exemple Coran 5:45 qui cite « œil pour œil » comme loi de la Torah.
+- **Divergence** : les textes s'opposent sur un point, par exemple la crucifixion.
+
+Une note courte et factuelle accompagne le thème.
+
+> Ce fichier est une **base de départ** que j'ai rédigée. Faites-le relire avant publication, idéalement par des personnes qui connaissent chacune des traditions. Le format est expliqué en tête du fichier, et le script vérifie chaque référence à la construction (« ! parallèle … absent de … »).
+
+## Étape 1 : construire la base de données (sur votre Mac)
+
+Téléchargez ces fichiers dans `data-tools/sources/` :
+
+| Fichier attendu | Où le trouver |
+|-----------------|---------------|
+| `fraLSG_vpl.zip` | https://ebible.org/details.php?id=fraLSG → *Show formats for developers* → VPL |
+| `eng-web_vpl.zip` | https://ebible.org/details.php?id=eng-web → idem |
+| `latVUC_vpl.zip` | https://ebible.org/details.php?id=latVUC → idem |
+| `hboWLC_vpl.zip` | https://ebible.org/details.php?id=hboWLC → idem |
+| `engjps_vpl.zip` | https://ebible.org/details.php?id=engjps → idem |
+| `quran-simple.txt` | https://tanzil.net/download → type **Simple**, format **Text (with aya numbers)** |
+| `en.pickthall.txt` | https://tanzil.net/trans → *Pickthall* (anglais), format **Text** |
+
+Si les noms de fichiers diffèrent, ajustez `translations.json`. Ensuite :
+
+```bash
+cd data-tools
+python3 build_bible_db.py translations.json bible.sqlite
+```
+
+À vérifier dans ce que le script affiche :
+- Chaque texte annonce son nombre de versets. Comptez environ 6 236 versets pour le Coran.
+- La Torah hébraïque et la JPS doivent afficher « numérotation hébraïque ». La Louis Segond et la WEB ne doivent pas l'afficher.
+- Aucune ligne « ! parallèle … absent de … » ne doit apparaître, sinon une référence de `parallels.json` est à corriger.
+
+## Étape 2 : le projet Xcode
+
+**Nouveau projet** : suivez les étapes de la v1 (*File › New › Project › iOS › App*, SwiftUI, iOS 17 minimum). Supprimez les deux fichiers générés, puis glissez tous les fichiers de `ios/Bible/` ainsi que `bible.sqlite`.
+
+**Projet existant** :
+1. Remplacez les fichiers modifiés : `Models.swift`, `BibleDatabase.swift`, `BibleStore.swift`, `SearchQuery.swift`, `ReaderView.swift` et `BibleApp.swift`.
+2. Ajoutez les nouveaux fichiers : `Versification.swift`, `PassageViews.swift`, `KeywordSearchSection.swift`, `CompareView.swift` et `ParallelsView.swift`.
+3. Remplacez `bible.sqlite`. La v2 refuse une base de la v1 et affiche un message explicite.
+
+> Ce code n'a pas pu être compilé ici (pas de Xcode dans mon environnement). Le script et toutes les requêtes SQL ont été testés sur des échantillons. S'il y a une erreur de compilation, envoyez-moi le message.
+
+## Organisation du code
+
+```
+data-tools/
+  build_bible_db.py    sources → bible.sqlite (recherche FTS5, parallèles, noms)
+  books.py             livres bibliques (noms FR/EN/LA) et 114 sourates
+  names.py             équivalences de noms propres (Moïse / Moses / Moys…)
+  parallels.json       thèmes parallèles Bible / Torah / Coran
+  translations.json    textes à intégrer
+ios/Bible/
+  BibleApp.swift              point d'entrée, onglets Lire / Rechercher / Parallèles
+  BibleStore.swift            état : traduction, position, sélection, parallèles, noms
+  BibleDatabase.swift         accès SQLite
+  Models.swift                types : Passage, Parallel, Translation…
+  Versification.swift         numérotation standard → hébraïque (Torah)
+  SearchQuery.swift           requêtes FTS5, normalisation (accents, voyelles hébraïques et arabes)
+  ReaderView.swift            lecteur, sélection de versets, pastilles de thèmes
+  CompareView.swift           écran Comparer (Torah / Coran)
+  KeywordSearchSection.swift  recherche par noms propres et mots
+  PassageViews.swift          affichage d'un passage (gauche à droite ou droite à gauche)
+  ParallelsView.swift         onglet Parallèles, détail d'un thème, sources et licences
+  BookListView.swift          liste des livres et chapitres
+  SearchView.swift            recherche dans la Bible
+```
+
+## Points à connaître
+
+- **Numérotation des Psaumes** : la Vulgate suit la numérotation grecque, par exemple Psaume 37 = Psaume 36. Les parallèles qui citent un psaume ne correspondent donc pas en latin.
+- **Le Coran ne suit pas l'ordre biblique** : il n'existe pas de correspondance verset à verset. D'où la liste de parallèles, complétée par la recherche par mots.
+- **Ton neutre** : les notes décrivent ce que dit chaque texte, sans trancher entre les traditions. Gardez ce principe si vous en ajoutez.
+- **Apple** : une app qui présente plusieurs textes religieux est acceptée sur l'App Store. Indiquez clairement les sources (écran « Sources et licences ») et soignez la description de la fiche.
+
+## Prochaines étapes possibles
+
+1. Traduction française du Coran (Kasimirski) dès qu'une source exploitable est trouvée
+2. Faire relire et enrichir `parallels.json`
+3. Affichage de deux traductions bibliques côte à côte
+4. Favoris, surlignage, notes personnelles
+5. Icône, captures d'écran et fiche App Store
