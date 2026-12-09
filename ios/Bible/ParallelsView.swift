@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Onglet « Parallèles » : tous les thèmes communs à la Bible, la Torah et le Coran.
+/// Onglet « Récits communs » : personnages et récits partagés par la Bible, la Torah et le Coran.
 struct ParallelsListView: View {
     @Environment(BibleStore.self) private var store
     @State private var filter = ""
@@ -19,6 +19,9 @@ struct ParallelsListView: View {
                             }
                         }
                     }
+                } header: {
+                    Text("Des textes d'époques différentes qui partagent des personnages et des récits.")
+                        .textCase(nil)
                 } footer: {
                     Text("Rapprochements proposés à titre d'étude. Chaque tradition lit et interprète ces textes à sa manière.")
                 }
@@ -29,7 +32,12 @@ struct ParallelsListView: View {
                     }
                 }
             }
-            .navigationTitle("Parallèles")
+            .navigationTitle("Récits communs")
+            .toolbar {
+                ToolbarItem(placement: .primaryAction) {
+                    SharedStoriesInfoButton()
+                }
+            }
             .searchable(text: $filter, prompt: "Filtrer les thèmes")
             .navigationDestination(for: Parallel.self) { parallel in
                 ParallelDetailView(parallel: parallel)
@@ -63,6 +71,11 @@ struct ParallelDetailView: View {
         ScrollView {
             LazyVStack(alignment: .leading, spacing: 16) {
                 ParallelHeader(parallel: parallel)
+
+                ContextBox(writings: TextContext.writings(
+                    for: parallel,
+                    showTorah: !store.translations(of: .torah).isEmpty,
+                    showQuran: !store.translations(of: .quran).isEmpty))
 
                 if let current = store.currentTranslation {
                     SectionTitle(title: "Bible")

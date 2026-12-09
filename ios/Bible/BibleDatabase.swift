@@ -20,7 +20,7 @@ enum BibleDatabaseError: LocalizedError {
 /// Accès en lecture seule à bible.sqlite (embarqué dans l'app).
 /// Utilise directement l'API C de SQLite fournie par iOS : aucune dépendance externe.
 final class BibleDatabase {
-    static let schemaVersion = 2
+    static let schemaVersion = 3
 
     private let db: OpaquePointer
     private static let transient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
@@ -146,9 +146,9 @@ final class BibleDatabase {
     // MARK: - Parallèles et noms propres
 
     func parallels() throws -> [Parallel] {
-        var list = try query("SELECT id, kind, theme_fr, note_fr FROM parallels ORDER BY ord") { s in
+        var list = try query("SELECT id, kind, theme_fr, note_fr, period_fr FROM parallels ORDER BY ord") { s in
             Parallel(id: text(s, 0), kind: ParallelKind(rawValue: text(s, 1)) ?? .parallel,
-                     theme: text(s, 2), note: text(s, 3))
+                     theme: text(s, 2), note: text(s, 3), period: text(s, 4))
         }
         let refs = try query("""
             SELECT parallel_id, corpus, book_code, c1, v1, c2, v2

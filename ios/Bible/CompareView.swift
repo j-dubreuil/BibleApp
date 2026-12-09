@@ -1,9 +1,12 @@
 import SwiftUI
 
-/// Compare une sélection de versets avec la Torah et le Coran.
+/// « Récits en commun » : rapproche une sélection de versets de la Torah et du Coran,
+/// par personnages et récits partagés (pas de correspondance verset à verset).
 struct CompareView: View {
     @Environment(BibleStore.self) private var store
     @Environment(\.dismiss) private var dismiss
+    @AppStorage("sharedStoriesIntroSeen") private var introSeen = false
+    @State private var showingIntro = false
     let request: CompareRequest
     @State private var corpus: Corpus
 
@@ -23,11 +26,13 @@ struct CompareView: View {
                         PassageCard(passage: request.passage, corpus: .bible, translations: [current])
                     }
 
-                    Picker("Comparer avec", selection: $corpus) {
+                    Picker("Voir dans", selection: $corpus) {
                         Text("Torah").tag(Corpus.torah)
                         Text("Coran").tag(Corpus.quran)
                     }
                     .pickerStyle(.segmented)
+
+                    ContextBox(writings: writings)
 
                     switch corpus {
                     case .torah: torahContent
@@ -36,14 +41,35 @@ struct CompareView: View {
                 }
                 .padding()
             }
-            .navigationTitle("Comparer")
+            .navigationTitle("Récits en commun")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Fermer") { dismiss() }
                 }
+                ToolbarItem(placement: .primaryAction) {
+                    SharedStoriesInfoButton()
+                }
+            }
+            .onAppear {
+                // L'explication s'affiche d'elle-même la première fois.
+                if !introSeen {
+                    introSeen = true
+                    showingIntro = true
+                }
+            }
+            .sheet(isPresented: $showingIntro) {
+                SharedStoriesIntroView()
             }
         }
+    }
+
+    /// Époques de rédaction : le livre sélectionné et le texte affiché (Torah ou Coran).
+    private var writings: [String] {
+        TextContext.unique([
+            TextContext.writing(corpus: .bible, bookCode: request.passage.bookCode),
+            corpus == .torah ? TextContext.torah : TextContext.quran,
+        ])
     }
 
     // MARK: - Torah

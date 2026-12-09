@@ -119,6 +119,11 @@ struct ParallelHeader: View {
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }
+            if !parallel.period.isEmpty {
+                Label(parallel.period, systemImage: "hourglass")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
         }
     }
 
@@ -128,6 +133,37 @@ struct ParallelHeader: View {
         case .quote: .green
         case .divergence: .orange
         }
+    }
+}
+
+/// Encadré « Contexte » : époque racontée et époques de rédaction des textes affichés.
+struct ContextBox: View {
+    var period: String = ""
+    let writings: [String]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Contexte", systemImage: "clock")
+                .font(.caption.bold())
+                .foregroundStyle(.secondary)
+            if !period.isEmpty {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Époque racontée").font(.caption.bold())
+                    Text(period).font(.footnote)
+                }
+            }
+            if !writings.isEmpty {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Mise par écrit").font(.caption.bold())
+                    ForEach(writings, id: \.self) { line in
+                        Text(line).font(.footnote)
+                    }
+                }
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 10))
     }
 }
 

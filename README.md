@@ -1,6 +1,6 @@
-# App Bible — version 2 : lecture, recherche et comparaison avec la Torah et le Coran
+# App Bible — lecture, recherche et récits en commun avec la Torah et le Coran
 
-App iOS en SwiftUI pour lire la Bible en français, anglais et latin, la parcourir et y faire des recherches. Elle permet aussi de **comparer une sélection de versets avec la Torah et le Coran**. Tout fonctionne hors ligne, sans bibliothèque externe.
+App iOS en SwiftUI pour lire la Bible en français, anglais et latin, la parcourir et y faire des recherches. Elle montre aussi les **récits et personnages que la Bible partage avec la Torah et le Coran**, à partir d'une sélection de versets. Tout fonctionne hors ligne, sans bibliothèque externe.
 
 ## Les textes
 
@@ -26,30 +26,35 @@ Pour la Torah, seuls les cinq livres (Genèse à Deutéronome) sont importés.
 - Lecture chapitre par chapitre, navigation par livre, choix de la traduction, taille du texte.
 - Recherche plein texte sans tenir compte des accents ni des ligatures, ou par expression exacte entre guillemets.
 
-**Comparaison (v2)**
-- **Sélection** : touchez un ou plusieurs versets dans le lecteur. Une barre apparaît en bas avec **Comparer**, **Copier** et **Annuler**.
-- **Écran Comparer**, onglet **Torah** :
+**Récits en commun (v2, revu en v3)**
+
+La Bible, la Torah et le Coran ne datent pas des mêmes époques et ne se correspondent pas verset par verset. L'app ne les « compare » donc pas : elle **rapproche des passages qui parlent des mêmes personnages ou des mêmes récits**, et donne le contexte historique de chacun.
+
+- **Sélection** : touchez un ou plusieurs versets dans le lecteur. Une barre apparaît en bas avec **Récits communs**, **Copier** et **Annuler**.
+- **Explication** : la première fois, un écran explique ce que l'app rapproche et ce qu'elle ne prétend pas faire (affirmer que les textes disent la même chose, établir une chronologie commune, trancher entre les traditions). Le bouton (i) le rouvre à tout moment.
+- **Contexte** : chaque écran indique l'**époque racontée** (ex. « L'Exode : Moïse, situé par la tradition vers le XIIIe s. av. J.-C. ») et l'**époque de mise par écrit** de chaque texte (ex. Évangiles vers 65-100 apr. J.-C., Coran 610-632 apr. J.-C.). Les dates sont des estimations d'historiens, avec la tradition de chaque religion quand elle diffère (`TextContext.swift`).
+- **Écran Récits en commun**, onglet **Torah** :
   - pour une sélection entre Genèse et Deutéronome, le même passage s'affiche en hébreu et en anglais (JPS). L'app convertit automatiquement la numérotation quand elle diffère : Genèse 31:55 en Louis Segond correspond à Genèse 32:1 en hébreu ;
   - pour d'autres sélections, ce sont les passages de la Torah cités ou liés (ex. Matthieu 22 renvoie à Deutéronome 6:5).
-- **Écran Comparer**, onglet **Coran** : les passages parallèles répertoriés, en arabe et en anglais.
+- **Écran Récits en commun**, onglet **Coran** : les passages répertoriés, en arabe et en anglais.
 - **Recherche par mots**, en bas de chaque onglet :
   - l'app repère les noms propres de la sélection (Moïse, Noé, Marie, Joseph…), dans les trois langues, Vulgate déclinée comprise (*Moysi*, *Moysen*) ;
   - elle les cherche dans le Coran (Pickthall) ou la Torah (JPS) ;
   - chaque nom peut être activé ou désactivé ;
   - on peut aussi saisir ses propres mots, en anglais, en arabe ou en hébreu, sans les voyelles (« بسم » trouve « بِسْمِ »).
 - **Pastilles de thèmes** sous le titre du chapitre, quand il contient un passage répertorié (ex. Genèse 6 → « Noé et le déluge »).
-- **Onglet Parallèles** : les 40 thèmes, chacun avec ses passages de la Bible, de la Torah et du Coran, et un bouton « Lire dans la Bible ». L'onglet contient aussi l'écran **Sources et licences**, qui fournit l'attribution exigée par Tanzil.
+- **Onglet Récits communs** : les 40 thèmes, chacun avec ses passages de la Bible, de la Torah et du Coran, et un bouton « Lire dans la Bible ». L'onglet contient aussi l'écran **Sources et licences**, qui fournit l'attribution exigée par Tanzil.
 
 ## Les passages parallèles (`data-tools/parallels.json`)
 
 40 thèmes de départ : Création, Adam, Caïn et Abel, Noé, Abraham, Lot, Joseph (4 épisodes), Moïse (9 épisodes), commandements, veau d'or, David et Goliath, Salomon et la reine de Saba, Élie, Jonas, Job, Zacharie, Annonciation, Nativité, miracles de Jésus, crucifixion, etc.
 
 Chaque thème indique sa nature :
-- **Parallèle** : même récit ou même thème.
+- **Récit commun** : même récit ou même personnage.
 - **Citation** : renvoi explicite, par exemple Coran 5:45 qui cite « œil pour œil » comme loi de la Torah.
 - **Divergence** : les textes s'opposent sur un point, par exemple la crucifixion.
 
-Une note courte et factuelle accompagne le thème.
+Une note courte et factuelle accompagne le thème, ainsi que l'**époque racontée** (`period`).
 
 > Ce fichier est une **base de départ** que j'ai rédigée. Faites-le relire avant publication, idéalement par des personnes qui connaissent chacune des traditions. Le format est expliqué en tête du fichier, et le script vérifie chaque référence à la construction (« ! parallèle … absent de … »).
 
@@ -83,10 +88,7 @@ python3 build_bible_db.py translations.json bible.sqlite
 
 **Nouveau projet** : suivez les étapes de la v1 (*File › New › Project › iOS › App*, SwiftUI, iOS 17 minimum). Supprimez les deux fichiers générés, puis glissez tous les fichiers de `ios/Bible/` ainsi que `bible.sqlite`.
 
-**Projet existant** :
-1. Remplacez les fichiers modifiés : `Models.swift`, `BibleDatabase.swift`, `BibleStore.swift`, `SearchQuery.swift`, `ReaderView.swift` et `BibleApp.swift`.
-2. Ajoutez les nouveaux fichiers : `Versification.swift`, `PassageViews.swift`, `KeywordSearchSection.swift`, `CompareView.swift` et `ParallelsView.swift`.
-3. Remplacez `bible.sqlite`. La v2 refuse une base de la v1 et affiche un message explicite.
+**Projet existant** : remplacez tous les fichiers de `ios/Bible/` par ceux du dépôt, ajoutez les nouveaux au projet Xcode (en v3 : `TextContext.swift` et `SharedStoriesIntroView.swift`), puis reconstruisez et remplacez `bible.sqlite`. L'app refuse une base d'une version précédente et affiche un message explicite.
 
 > Ce code n'a pas pu être compilé ici (pas de Xcode dans mon environnement). Le script et toutes les requêtes SQL ont été testés sur des échantillons. S'il y a une erreur de compilation, envoyez-moi le message.
 
@@ -100,17 +102,19 @@ data-tools/
   parallels.json       thèmes parallèles Bible / Torah / Coran
   translations.json    textes à intégrer
 ios/Bible/
-  BibleApp.swift              point d'entrée, onglets Lire / Rechercher / Parallèles
+  BibleApp.swift              point d'entrée, onglets Lire / Rechercher / Récits communs
   BibleStore.swift            état : traduction, position, sélection, parallèles, noms
   BibleDatabase.swift         accès SQLite
   Models.swift                types : Passage, Parallel, Translation…
   Versification.swift         numérotation standard → hébraïque (Torah)
   SearchQuery.swift           requêtes FTS5, normalisation (accents, voyelles hébraïques et arabes)
   ReaderView.swift            lecteur, sélection de versets, pastilles de thèmes
-  CompareView.swift           écran Comparer (Torah / Coran)
+  CompareView.swift           écran Récits en commun (Torah / Coran)
+  SharedStoriesIntroView.swift  explication : ce que l'app rapproche et ce qu'elle ne prétend pas faire
+  TextContext.swift           époques de mise par écrit de chaque texte
   KeywordSearchSection.swift  recherche par noms propres et mots
   PassageViews.swift          affichage d'un passage (gauche à droite ou droite à gauche)
-  ParallelsView.swift         onglet Parallèles, détail d'un thème, sources et licences
+  ParallelsView.swift         onglet Récits communs, détail d'un thème, sources et licences
   BookListView.swift          liste des livres et chapitres
   SearchView.swift            recherche dans la Bible
 ```

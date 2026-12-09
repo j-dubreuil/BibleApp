@@ -96,7 +96,7 @@ enum ParallelKind: String {
 
     var label: String {
         switch self {
-        case .parallel: "Parallèle"
+        case .parallel: "Récit commun"
         case .quote: "Citation"
         case .divergence: "Divergence"
         }
@@ -117,6 +117,8 @@ struct Parallel: Identifiable, Hashable {
     let kind: ParallelKind
     let theme: String
     let note: String
+    /// Époque racontée par les passages (≠ époque de rédaction, voir TextContext).
+    let period: String
     var bible: [Passage] = []
     var torah: [Passage] = []
     var quran: [Passage] = []

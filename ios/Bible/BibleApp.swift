@@ -30,7 +30,7 @@ struct ContentView: View {
                     .tabItem { Label("Rechercher", systemImage: "magnifyingglass") }
                     .tag(AppTab.search)
                 ParallelsListView()
-                    .tabItem { Label("Parallèles", systemImage: "arrow.left.arrow.right") }
+                    .tabItem { Label("Récits communs", systemImage: "arrow.left.arrow.right") }
                     .tag(AppTab.parallels)
             }
         }

@@ -22,7 +22,7 @@ from pathlib import Path
 from books import BOOKS, LANGS, SURAS
 from names import NAMES, NAME_LANGS
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 VPL_LINE = re.compile(r"^([0-9A-Z]{3})\s+(\d+):(\d+)(?:-\d+)?\s*(.*)$")
 TANZIL_LINE = re.compile(r"^(\d+)\|(\d+)\|(.*)$")
@@ -54,7 +54,8 @@ CREATE VIRTUAL TABLE verses_fts USING fts5(
 CREATE TABLE parallels(
     id TEXT PRIMARY KEY, ord INTEGER NOT NULL, kind TEXT NOT NULL,
     theme_fr TEXT NOT NULL, theme_en TEXT NOT NULL,
-    note_fr TEXT NOT NULL, note_en TEXT NOT NULL);
+    note_fr TEXT NOT NULL, note_en TEXT NOT NULL,
+    period_fr TEXT NOT NULL, period_en TEXT NOT NULL);  -- époque racontée
 CREATE TABLE parallel_refs(
     parallel_id TEXT NOT NULL, corpus TEXT NOT NULL, ord INTEGER NOT NULL,
     book_code TEXT NOT NULL, c1 INTEGER NOT NULL, v1 INTEGER NOT NULL,
@@ -162,9 +163,10 @@ def parse_ref(ref: str, known_books: set[str]):
 def import_parallels(db, path: Path, known_books: set[str]) -> int:
     data = json.loads(path.read_text(encoding="utf-8"))
     for ord_, p in enumerate(data["parallels"]):
-        db.execute("INSERT INTO parallels VALUES (?,?,?,?,?,?,?)",
+        period = p.get("period", {})
+        db.execute("INSERT INTO parallels VALUES (?,?,?,?,?,?,?,?,?)",
                    (p["id"], ord_, p["kind"], p["theme"]["fr"], p["theme"]["en"],
-                    p["note"]["fr"], p["note"]["en"]))
+                    p["note"]["fr"], p["note"]["en"], period.get("fr", ""), period.get("en", "")))
         for corpus in ("bible", "torah", "quran"):
             for i, ref in enumerate(p.get(corpus, [])):
                 try:

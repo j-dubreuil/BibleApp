@@ -21,7 +21,7 @@ struct ReaderView: View {
                         parallelChips
 
                         if store.selectedVerses.isEmpty {
-                            Text("Touchez des versets pour les sélectionner et les comparer.")
+                            Text("Touchez des versets pour les sélectionner et voir les récits en commun avec la Torah et le Coran.")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
                         }
@@ -116,7 +116,7 @@ struct ReaderView: View {
             Button {
                 compareRequest = store.compareRequestForSelection()
             } label: {
-                Label("Comparer", systemImage: "arrow.left.arrow.right")
+                Label("Récits communs", systemImage: "arrow.left.arrow.right")
             }
             .buttonStyle(.borderedProminent)
             Button {
