@@ -101,6 +101,18 @@ final class BibleStore {
         if let p = nextPosition { go(to: p.bookCode, chapter: p.chapter) }
     }
 
+    /// Note sur la numérotation des Psaumes, affichée sous le titre (ex. Ps 22 latin = Ps 23 hébreu).
+    var psalmNumberingNote: String? {
+        guard position.bookCode == "PSA", let translation = currentTranslation else { return nil }
+        let number = position.chapter
+        if translation.usesGreekPsalms {
+            guard let other = PsalmNumbering.hebrew(fromGreek: number) else { return nil }
+            return "Numérotation grecque et latine. " + other.sentence(for: "dans les Bibles hébraïques et protestantes")
+        }
+        guard let other = PsalmNumbering.greek(fromHebrew: number) else { return nil }
+        return other.sentence(for: "dans la Vulgate et la liturgie orthodoxe")
+    }
+
     // MARK: - Sélection
 
     func toggleSelection(_ verse: Int) {

@@ -19,6 +19,10 @@ struct Translation: Identifiable, Hashable {
     let language: String    // "fr", "en", "la", "he", "ar"
     let isRightToLeft: Bool
     let usesHebrewVersification: Bool
+    /// Psaumes numérotés selon la Bible grecque (Vulgate, Septante) et non selon l'hébreu.
+    let usesGreekPsalms: Bool
+    /// D'où vient cette traduction (ex. « Bible latine de l'Église catholique »).
+    let tradition: String
     let license: String
 }
 
@@ -42,6 +46,13 @@ struct Book: Identifiable, Hashable {
     var id: String { code }
 
     static let torahBooks: Set<String> = ["GEN", "EXO", "LEV", "NUM", "DEU"]
+
+    /// Livres reconnus par les catholiques et les orthodoxes, absents des Bibles protestantes.
+    static let deuterocanonBooks: Set<String> = [
+        "TOB", "JDT", "ESG", "WIS", "SIR", "BAR", "LJE", "DAG", "1MA", "2MA", "PS2", "MAN", "1ES", "2ES",
+    ]
+
+    var isDeuterocanonical: Bool { Self.deuterocanonBooks.contains(code) }
 }
 
 struct Verse: Identifiable, Hashable {
@@ -162,5 +173,5 @@ struct CompareRequest: Identifiable {
 }
 
 enum AppTab: Hashable {
-    case read, search, parallels
+    case read, search, parallels, traditions
 }

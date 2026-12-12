@@ -6,6 +6,7 @@ struct ReaderView: View {
     @State private var showingBooks = false
     @State private var compareRequest: CompareRequest?
     @State private var openedParallel: Parallel?
+    @State private var showingCanonInfo = false
 
     var body: some View {
         NavigationStack {
@@ -19,6 +20,18 @@ struct ReaderView: View {
                             .id(0)
 
                         parallelChips
+
+                        if let note = store.psalmNumberingNote {
+                            Button {
+                                showingCanonInfo = true
+                            } label: {
+                                Label(note, systemImage: "number")
+                                    .font(.footnote)
+                                    .multilineTextAlignment(.leading)
+                            }
+                            .buttonStyle(.plain)
+                            .foregroundStyle(.secondary)
+                        }
 
                         if store.selectedVerses.isEmpty {
                             Text("Touchez des versets pour les sélectionner et voir les récits en commun avec la Torah et le Coran.")
@@ -64,6 +77,16 @@ struct ReaderView: View {
             }
             .sheet(item: $compareRequest) { request in
                 CompareView(request: request)
+            }
+            .sheet(isPresented: $showingCanonInfo) {
+                NavigationStack {
+                    CanonInfoView()
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button("Fermer") { showingCanonInfo = false }
+                            }
+                        }
+                }
             }
             .sheet(item: $openedParallel) { parallel in
                 NavigationStack {
@@ -167,14 +190,15 @@ struct ReaderView: View {
             Menu {
                 Section("Traduction") {
                     ForEach(store.bibleTranslations) { translation in
+                        // Dans un menu iOS, le second texte s'affiche en sous-titre.
                         Button {
                             store.selectTranslation(translation.id)
                         } label: {
                             if translation.id == store.translationID {
-                                Label(translation.name, systemImage: "checkmark")
-                            } else {
-                                Text(translation.name)
+                                Image(systemName: "checkmark")
                             }
+                            Text(translation.name)
+                            Text(translation.tradition)
                         }
                     }
                 }

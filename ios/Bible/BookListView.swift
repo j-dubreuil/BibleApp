@@ -10,6 +10,14 @@ struct BookListView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    NavigationLink {
+                        CanonInfoView()
+                    } label: {
+                        Label("Pourquoi certaines Bibles ont plus de livres ?", systemImage: "books.vertical")
+                    }
+                }
+
                 ForEach(Testament.allCases, id: \.self) { testament in
                     let books = filteredBooks.filter { $0.testament == testament }
                     if !books.isEmpty {
@@ -18,6 +26,14 @@ struct BookListView: View {
                                 NavigationLink(value: book) {
                                     HStack {
                                         Text(book.name)
+                                        if book.isDeuterocanonical {
+                                            Text("Deutérocanonique")
+                                                .font(.caption2)
+                                                .foregroundStyle(.secondary)
+                                                .padding(.horizontal, 6)
+                                                .padding(.vertical, 2)
+                                                .background(Color(.tertiarySystemFill), in: Capsule())
+                                        }
                                         Spacer()
                                         if book.code == store.position.bookCode {
                                             Image(systemName: "bookmark.fill")

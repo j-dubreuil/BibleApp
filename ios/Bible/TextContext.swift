@@ -15,9 +15,6 @@ enum TextContext {
     static let quran = "Coran : révélé à Mahomet entre 610 et 632 apr. J.-C. selon la tradition musulmane ; rassemblé en un recueil vers 650."
 
     private static let gospelBooks: Set<String> = ["MAT", "MRK", "LUK", "JHN"]
-    private static let deuterocanonBooks: Set<String> = [
-        "TOB", "JDT", "ESG", "WIS", "SIR", "BAR", "LJE", "DAG", "1MA", "2MA", "PS2", "MAN", "1ES", "2ES",
-    ]
     private static let newTestamentBooks: Set<String> = [
         "MAT", "MRK", "LUK", "JHN", "ACT", "ROM", "1CO", "2CO", "GAL", "EPH", "PHP", "COL",
         "1TH", "2TH", "1TI", "2TI", "TIT", "PHM", "HEB", "JAS", "1PE", "2PE", "1JN", "2JN", "3JN", "JUD", "REV",
@@ -32,7 +29,7 @@ enum TextContext {
             if Book.torahBooks.contains(bookCode) { return torah }
             if gospelBooks.contains(bookCode) { return gospels }
             if newTestamentBooks.contains(bookCode) { return newTestament }
-            if deuterocanonBooks.contains(bookCode) { return deuterocanon }
+            if Book.deuterocanonBooks.contains(bookCode) { return deuterocanon }
             return hebrewBible
         }
     }

@@ -22,7 +22,7 @@ from pathlib import Path
 from books import BOOKS, LANGS, SURAS
 from names import NAMES, NAME_LANGS
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 
 VPL_LINE = re.compile(r"^([0-9A-Z]{3})\s+(\d+):(\d+)(?:-\d+)?\s*(.*)$")
 TANZIL_LINE = re.compile(r"^(\d+)\|(\d+)\|(.*)$")
@@ -35,6 +35,8 @@ CREATE TABLE translations(
     name TEXT NOT NULL, language TEXT NOT NULL,
     direction TEXT NOT NULL,       -- ltr | rtl
     versification TEXT NOT NULL,   -- standard | hebrew
+    psalms TEXT NOT NULL,          -- greek (Vulgate, Septante) | hebrew | '' (pas de Psaumes)
+    tradition TEXT NOT NULL,       -- d'où vient cette traduction (affiché dans l'app)
     license TEXT NOT NULL, sort INTEGER NOT NULL);
 CREATE TABLE books(code TEXT PRIMARY KEY, ord INTEGER NOT NULL, testament TEXT NOT NULL);
 CREATE TABLE book_names(code TEXT NOT NULL, lang TEXT NOT NULL, name TEXT NOT NULL,
@@ -136,6 +138,15 @@ def parse(lines: list[str], fmt: str, label: str):
     return verses
 
 
+def detect_psalms(verses) -> str:
+    """Numérotation grecque (Vulgate, Septante) si le Psaume 9 compte plus de 30 versets :
+    il réunit alors les Psaumes 9 et 10 de la numérotation hébraïque."""
+    ps9 = [v for (b, c, v) in verses if b == "PSA" and c == 9]
+    if not ps9:
+        return ""
+    return "greek" if max(ps9) > 30 else "hebrew"
+
+
 def detect_versification(verses) -> str:
     """Numérotation hébraïque si Genèse 31 s'arrête au verset 54 (55 en numérotation standard)."""
     gen31 = [v for (b, c, v) in verses if b == "GEN" and c == 31]
@@ -226,9 +237,11 @@ def build(config_path: Path, out_path: Path) -> None:
             verses = {k: v for k, v in verses.items() if k[0] in keep}
 
         versification = detect_versification(verses)
-        db.execute("INSERT INTO translations VALUES (?,?,?,?,?,?,?,?)",
+        psalms = detect_psalms(verses)
+        db.execute("INSERT INTO translations VALUES (?,?,?,?,?,?,?,?,?,?)",
                    (t["id"], t.get("corpus", "bible"), t["name"], t["language"],
-                    t.get("direction", "ltr"), versification, t["license"], sort))
+                    t.get("direction", "ltr"), versification, psalms, t.get("tradition", ""),
+                    t["license"], sort))
 
         for code in sorted({b for b, _, _ in verses if b not in order}):
             print(f"  ! livre inconnu {code} : ajouté avec son code comme nom")
@@ -248,6 +261,8 @@ def build(config_path: Path, out_path: Path) -> None:
                       WHERE translation_id = ? GROUP BY book_code""", (t["id"],))
         n_books = len({b for b, _, _ in verses})
         extra = " — numérotation hébraïque" if versification == "hebrew" else ""
+        if psalms == "greek":
+            extra += " — Psaumes en numérotation grecque"
         print(f"  {len(rows)} versets, {n_books} livre(s){extra}")
 
     db.execute("INSERT INTO verses_fts(rowid, search_text) SELECT id, search_text FROM verses")

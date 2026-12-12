@@ -128,6 +128,9 @@ struct SourcesView: View {
                         ForEach(translations) { t in
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(t.name).font(.body.bold())
+                                if !t.tradition.isEmpty {
+                                    Text(t.tradition).font(.footnote)
+                                }
                                 Text(t.license).font(.footnote).foregroundStyle(.secondary)
                             }
                         }

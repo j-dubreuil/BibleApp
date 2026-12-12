@@ -20,7 +20,7 @@ enum BibleDatabaseError: LocalizedError {
 /// Accès en lecture seule à bible.sqlite (embarqué dans l'app).
 /// Utilise directement l'API C de SQLite fournie par iOS : aucune dépendance externe.
 final class BibleDatabase {
-    static let schemaVersion = 3
+    static let schemaVersion = 4
 
     private let db: OpaquePointer
     private static let transient = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
@@ -49,7 +49,7 @@ final class BibleDatabase {
 
     func translations() throws -> [Translation] {
         let sql = """
-            SELECT id, corpus, name, language, direction, versification, license
+            SELECT id, corpus, name, language, direction, versification, psalms, tradition, license
             FROM translations ORDER BY sort
             """
         return try query(sql) { s in
@@ -57,7 +57,9 @@ final class BibleDatabase {
                         name: text(s, 2), language: text(s, 3),
                         isRightToLeft: text(s, 4) == "rtl",
                         usesHebrewVersification: text(s, 5) == "hebrew",
-                        license: text(s, 6))
+                        usesGreekPsalms: text(s, 6) == "greek",
+                        tradition: text(s, 7),
+                        license: text(s, 8))
         }
     }
 

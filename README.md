@@ -1,6 +1,6 @@
-# App Bible — lecture, recherche et récits en commun avec la Torah et le Coran
+# App Bible — lecture, recherche, récits en commun et traditions chrétiennes
 
-App iOS en SwiftUI pour lire la Bible en français, anglais et latin, la parcourir et y faire des recherches. Elle montre aussi les **récits et personnages que la Bible partage avec la Torah et le Coran**, à partir d'une sélection de versets. Tout fonctionne hors ligne, sans bibliothèque externe.
+App iOS en SwiftUI pour lire la Bible en français, anglais et latin, la parcourir et y faire des recherches. Elle montre aussi les **récits et personnages que la Bible partage avec la Torah et le Coran**, à partir d'une sélection de versets. Elle présente enfin les **différents courants chrétiens** et explique pourquoi les Bibles diffèrent d'une tradition à l'autre. Tout fonctionne hors ligne, sans bibliothèque externe.
 
 ## Les textes
 
@@ -45,6 +45,21 @@ La Bible, la Torah et le Coran ne datent pas des mêmes époques et ne se corres
 - **Pastilles de thèmes** sous le titre du chapitre, quand il contient un passage répertorié (ex. Genèse 6 → « Noé et le déluge »).
 - **Onglet Récits communs** : les 40 thèmes, chacun avec ses passages de la Bible, de la Torah et du Coran, et un bouton « Lire dans la Bible ». L'onglet contient aussi l'écran **Sources et licences**, qui fournit l'attribution exigée par Tanzil.
 
+**Traditions chrétiennes (v4)**
+- **Onglet Traditions** : 12 fiches sur le même modèle (origine, organisation, Bible utilisée, pratiques, points distinctifs, présence aujourd'hui avec source et année), réparties en quatre groupes :
+  - Églises anciennes : catholiques, orthodoxes, Églises orthodoxes orientales ;
+  - Églises issues de la Réforme : luthériens, réformés et presbytériens, anglicans ;
+  - mouvements protestants plus récents : baptistes, méthodistes, pentecôtistes, évangéliques ;
+  - **groupes dont l'appartenance au christianisme est débattue** : Témoins de Jéhovah, Église de Jésus-Christ des saints des derniers jours. Leur fiche présente les deux points de vue côte à côte : comment ils se décrivent, et pourquoi la plupart des Églises ne les reconnaissent pas comme chrétiens.
+- **Frise chronologique** : 18 dates, de Nicée (325) à la déclaration catholique-luthérienne de 1999, avec les séparations (451, 1054, 1517, 1534…) et les rapprochements (1948, 1965…).
+- **Liens avec la lecture** :
+  - dans la liste des livres, une étiquette « Deutérocanonique » sur Tobie, Judith, Sagesse, Maccabées…, et un écran qui explique pourquoi certaines Bibles ont plus de livres (66, 73, davantage chez les orthodoxes, 81 chez les Éthiopiens) ;
+  - dans le menu des traductions, la tradition d'où vient chacune (ex. « Bible latine de l'Église catholique ») ;
+  - dans les Psaumes, une note indique le numéro dans l'autre numérotation (ex. Psaume 22 de la Vulgate = Psaume 23 de la Louis Segond). La numérotation de chaque traduction est détectée automatiquement à la construction de la base ;
+  - depuis une fiche, un bouton ouvre la traduction liée (ex. la Vulgate depuis la fiche catholique).
+
+Les fiches sont dans `ios/Bible/traditions.json`. Les chiffres viennent des sources officielles de chaque Église ou d'organismes de recherche (Annuaire pontifical, Pew Research Center, fédérations mondiales…), avec leur année : ils sont à mettre à jour régulièrement. Comme les récits communs, **ces textes sont à faire relire par des membres de chaque tradition avant publication**.
+
 ## Les passages parallèles (`data-tools/parallels.json`)
 
 40 thèmes de départ : Création, Adam, Caïn et Abel, Noé, Abraham, Lot, Joseph (4 épisodes), Moïse (9 épisodes), commandements, veau d'or, David et Goliath, Salomon et la reine de Saba, Élie, Jonas, Job, Zacharie, Annonciation, Nativité, miracles de Jésus, crucifixion, etc.
@@ -88,7 +103,9 @@ python3 build_bible_db.py translations.json bible.sqlite
 
 **Nouveau projet** : suivez les étapes de la v1 (*File › New › Project › iOS › App*, SwiftUI, iOS 17 minimum). Supprimez les deux fichiers générés, puis glissez tous les fichiers de `ios/Bible/` ainsi que `bible.sqlite`.
 
-**Projet existant** : remplacez tous les fichiers de `ios/Bible/` par ceux du dépôt, ajoutez les nouveaux au projet Xcode (en v3 : `TextContext.swift` et `SharedStoriesIntroView.swift`), puis reconstruisez et remplacez `bible.sqlite`. L'app refuse une base d'une version précédente et affiche un message explicite.
+**Projet existant** : remplacez tous les fichiers de `ios/Bible/` par ceux du dépôt, ajoutez les nouveaux au projet Xcode, puis reconstruisez et remplacez `bible.sqlite`. L'app refuse une base d'une version précédente et affiche un message explicite.
+- v3 : `TextContext.swift`, `SharedStoriesIntroView.swift`
+- v4 : `PsalmNumbering.swift`, `Traditions.swift`, `TraditionsView.swift` et **`traditions.json`**. Pour ce dernier, vérifiez qu'il est bien coché dans *Target Membership* : il doit être copié dans l'app, comme `bible.sqlite`.
 
 > Ce code n'a pas pu être compilé ici (pas de Xcode dans mon environnement). Le script et toutes les requêtes SQL ont été testés sur des échantillons. S'il y a une erreur de compilation, envoyez-moi le message.
 
@@ -100,9 +117,9 @@ data-tools/
   books.py             livres bibliques (noms FR/EN/LA) et 114 sourates
   names.py             équivalences de noms propres (Moïse / Moses / Moys…)
   parallels.json       thèmes parallèles Bible / Torah / Coran
-  translations.json    textes à intégrer
+  translations.json    textes à intégrer, avec la tradition d'où vient chacun
 ios/Bible/
-  BibleApp.swift              point d'entrée, onglets Lire / Rechercher / Récits communs
+  BibleApp.swift              point d'entrée, onglets Lire / Rechercher / Récits communs / Traditions
   BibleStore.swift            état : traduction, position, sélection, parallèles, noms
   BibleDatabase.swift         accès SQLite
   Models.swift                types : Passage, Parallel, Translation…
@@ -115,6 +132,10 @@ ios/Bible/
   KeywordSearchSection.swift  recherche par noms propres et mots
   PassageViews.swift          affichage d'un passage (gauche à droite ou droite à gauche)
   ParallelsView.swift         onglet Récits communs, détail d'un thème, sources et licences
+  Traditions.swift            modèle des fiches (lecture de traditions.json)
+  TraditionsView.swift        onglet Traditions, fiche, frise, explication des canons
+  PsalmNumbering.swift        correspondance des Psaumes entre numérotation grecque et hébraïque
+  traditions.json             les 12 fiches et la frise (à inclure dans la cible Xcode)
   BookListView.swift          liste des livres et chapitres
   SearchView.swift            recherche dans la Bible
 ```

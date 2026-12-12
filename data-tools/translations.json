@@ -1,46 +1,84 @@
 [
   {
-    "id": "LSG", "corpus": "bible",
-    "name": "Louis Segond 1910", "language": "fr",
-    "license": "Domaine public — eBible.org",
-    "source": "sources/fraLSG_vpl.zip"
+      "id": "LSG",
+      "corpus": "bible",
+      "name": "Louis Segond 1910",
+      "language": "fr",
+      "tradition": "Traduction protestante de Louis Segond, pasteur réformé à Genève (1880, révisée en 1910)",
+      "license": "Domaine public — eBible.org",
+      "source": "sources/fraLSG_vpl.zip"
   },
   {
-    "id": "WEB", "corpus": "bible",
-    "name": "World English Bible", "language": "en",
-    "license": "Domaine public — eBible.org",
-    "source": "sources/eng-web_vpl.zip"
+      "id": "WEB",
+      "corpus": "bible",
+      "name": "World English Bible",
+      "language": "en",
+      "tradition": "Traduction anglaise moderne, libre de droits, réalisée par un projet indépendant",
+      "license": "Domaine public — eBible.org",
+      "source": "sources/eng-web_vpl.zip"
   },
   {
-    "id": "VUC", "corpus": "bible",
-    "name": "Vulgata Clementina", "language": "la",
-    "license": "Domaine public — eBible.org",
-    "source": "sources/latVUC_vpl.zip"
+      "id": "VUC",
+      "corpus": "bible",
+      "name": "Vulgata Clementina",
+      "language": "la",
+      "tradition": "Bible latine de l'Église catholique (édition clémentine, 1592)",
+      "license": "Domaine public — eBible.org",
+      "source": "sources/latVUC_vpl.zip"
   },
   {
-    "id": "HBO", "corpus": "torah",
-    "name": "Torah — hébreu (Codex de Leningrad)", "language": "he", "direction": "rtl",
-    "license": "Westminster Leningrad Codex, domaine public — eBible.org",
-    "source": "sources/hboWLC_vpl.zip",
-    "books": ["GEN", "EXO", "LEV", "NUM", "DEU"]
+      "id": "HBO",
+      "corpus": "torah",
+      "name": "Torah — hébreu (Codex de Leningrad)",
+      "language": "he",
+      "tradition": "Texte massorétique de la Bible hébraïque (manuscrit de Leningrad, vers 1008)",
+      "direction": "rtl",
+      "license": "Westminster Leningrad Codex, domaine public — eBible.org",
+      "source": "sources/hboWLC_vpl.zip",
+      "books": [
+          "GEN",
+          "EXO",
+          "LEV",
+          "NUM",
+          "DEU"
+      ]
   },
   {
-    "id": "JPS", "corpus": "torah",
-    "name": "Torah — JPS 1917 (anglais)", "language": "en",
-    "license": "Jewish Publication Society 1917, domaine public — eBible.org",
-    "source": "sources/engjps_vpl.zip",
-    "books": ["GEN", "EXO", "LEV", "NUM", "DEU"]
+      "id": "JPS",
+      "corpus": "torah",
+      "name": "Torah — JPS 1917 (anglais)",
+      "language": "en",
+      "tradition": "Traduction juive en anglais (Jewish Publication Society, 1917)",
+      "license": "Jewish Publication Society 1917, domaine public — eBible.org",
+      "source": "sources/engjps_vpl.zip",
+      "books": [
+          "GEN",
+          "EXO",
+          "LEV",
+          "NUM",
+          "DEU"
+      ]
   },
   {
-    "id": "QAR", "corpus": "quran", "format": "tanzil",
-    "name": "Coran — arabe", "language": "ar", "direction": "rtl",
-    "license": "Tanzil Quran Text, © Tanzil Project, licence CC BY 3.0, texte non modifié — tanzil.net",
-    "source": "sources/quran-simple.txt"
+      "id": "QAR",
+      "corpus": "quran",
+      "format": "tanzil",
+      "name": "Coran — arabe",
+      "language": "ar",
+      "tradition": "Texte coranique selon la lecture de Hafs",
+      "direction": "rtl",
+      "license": "Tanzil Quran Text, © Tanzil Project, licence CC BY 3.0, texte non modifié — tanzil.net",
+      "source": "sources/quran-simple.txt"
   },
   {
-    "id": "QPK", "corpus": "quran", "format": "tanzil", "optional": true,
-    "name": "Coran — Pickthall 1930 (anglais)", "language": "en",
-    "license": "M. Pickthall, The Meaning of the Glorious Koran (1930), domaine public — fichier Tanzil (usage non commercial)",
-    "source": "sources/en.pickthall.txt"
+      "id": "QPK",
+      "corpus": "quran",
+      "format": "tanzil",
+      "optional": true,
+      "name": "Coran — Pickthall 1930 (anglais)",
+      "language": "en",
+      "tradition": "Traduction de Marmaduke Pickthall, écrivain anglais converti à l'islam (1930)",
+      "license": "M. Pickthall, The Meaning of the Glorious Koran (1930), domaine public — fichier Tanzil (usage non commercial)",
+      "source": "sources/en.pickthall.txt"
   }
 ]

@@ -32,6 +32,9 @@ struct ContentView: View {
                 ParallelsListView()
                     .tabItem { Label("Récits communs", systemImage: "arrow.left.arrow.right") }
                     .tag(AppTab.parallels)
+                TraditionsView()
+                    .tabItem { Label("Traditions", systemImage: "building.columns") }
+                    .tag(AppTab.traditions)
             }
         }
     }
