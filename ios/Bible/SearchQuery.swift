@@ -56,9 +56,9 @@ enum SearchQuery {
 
     /// Requête « l'un OU l'autre » : sert à chercher des noms propres.
     static func anyOf(_ words: [String]) -> String? {
-        let terms = words.flatMap { terms(from: $0) }
-        guard !terms.isEmpty else { return nil }
-        return terms.map { "\"\($0)\"*" }.joined(separator: " OR ")
+        let allTerms = words.flatMap { Self.terms(from: $0) }
+        guard !allTerms.isEmpty else { return nil }
+        return allTerms.map { "\"\($0)\"*" }.joined(separator: " OR ")
     }
 
     /// Texte avec les mots recherchés en gras et surlignés.
