@@ -99,15 +99,22 @@ python3 build_bible_db.py translations.json bible.sqlite
 - La Torah hébraïque et la JPS doivent afficher « numérotation hébraïque ». La Louis Segond et la WEB ne doivent pas l'afficher.
 - Aucune ligne « ! parallèle … absent de … » ne doit apparaître, sinon une référence de `parallels.json` est à corriger.
 
-## Étape 2 : le projet Xcode
+## Étape 2 : ouvrir le projet Xcode
 
-**Nouveau projet** : suivez les étapes de la v1 (*File › New › Project › iOS › App*, SwiftUI, iOS 17 minimum). Supprimez les deux fichiers générés, puis glissez tous les fichiers de `ios/Bible/` ainsi que `bible.sqlite`.
+Le dépôt contient un projet Xcode prêt à l'emploi : `ios/Bible.xcodeproj` (Xcode 16 ou plus récent).
 
-**Projet existant** : remplacez tous les fichiers de `ios/Bible/` par ceux du dépôt, ajoutez les nouveaux au projet Xcode, puis reconstruisez et remplacez `bible.sqlite`. L'app refuse une base d'une version précédente et affiche un message explicite.
-- v3 : `TextContext.swift`, `SharedStoriesIntroView.swift`
-- v4 : `PsalmNumbering.swift`, `Traditions.swift`, `TraditionsView.swift` et **`traditions.json`**. Pour ce dernier, vérifiez qu'il est bien coché dans *Target Membership* : il doit être copié dans l'app, comme `bible.sqlite`.
+1. Copiez `bible.sqlite`, construit à l'étape 1, dans le dossier `ios/Bible/`. Le projet inclut automatiquement tout ce que contient ce dossier : code, `traditions.json` et base de données. Il n'y a rien à glisser ni à cocher.
+2. Ouvrez `ios/Bible.xcodeproj`.
+3. Dans la cible **Bible**, onglet *Signing & Capabilities*, choisissez votre équipe (*Team*). Remplacez aussi l'identifiant `io.github.j-dubreuil.bibleapp` par le vôtre, par exemple `fr.votrenom.bible`. Il doit être unique sur l'App Store.
+4. Lancez l'app sur le simulateur (⌘R).
 
-> Ce code n'a pas pu être compilé ici (pas de Xcode dans mon environnement). Le script et toutes les requêtes SQL ont été testés sur des échantillons. S'il y a une erreur de compilation, envoyez-moi le message.
+> Si vous aviez créé votre propre projet Xcode avec les versions précédentes de ce guide, vous pouvez le supprimer et utiliser celui-ci.
+
+## Compilation automatique sur GitHub
+
+À chaque envoi sur la branche `main`, GitHub compile l'app sur un Mac, pour le simulateur iOS (`.github/workflows/build.yml`). Le résultat est visible dans l'onglet **Actions** du dépôt : une coche verte si tout compile, une croix rouge avec la liste des erreurs sinon. Le journal complet est téléchargeable avec chaque exécution (« journal-compilation »).
+
+Cette compilation vérifie le code, mais elle ne publie rien et ne signe pas l'app. La base `bible.sqlite` n'est pas versionnée : l'app compilée sur GitHub s'ouvre donc sur le message « Bible indisponible ». C'est normal.
 
 ## Organisation du code
 
@@ -119,6 +126,7 @@ data-tools/
   parallels.json       thèmes parallèles Bible / Torah / Coran
   translations.json    textes à intégrer, avec la tradition d'où vient chacun
 ios/Bible/
+  (Bible.xcodeproj)           le projet Xcode, qui inclut tout le dossier ios/Bible/
   BibleApp.swift              point d'entrée, onglets Lire / Rechercher / Récits communs / Traditions
   BibleStore.swift            état : traduction, position, sélection, parallèles, noms
   BibleDatabase.swift         accès SQLite

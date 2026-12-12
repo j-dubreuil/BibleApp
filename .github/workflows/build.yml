@@ -1,0 +1,53 @@
+name: Compilation iOS
+
+# Compile l'app pour le simulateur iOS à chaque envoi sur main,
+# pour repérer les erreurs de code sans avoir à ouvrir Xcode.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Compiler l'app (simulateur iOS)
+    runs-on: macos-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Version de Xcode
+        run: xcodebuild -version
+
+      - name: Vérifier les fichiers de données (JSON)
+        run: |
+          python3 - <<'EOF'
+          import json
+          for path in ["ios/Bible/traditions.json", "data-tools/parallels.json", "data-tools/translations.json"]:
+              json.load(open(path, encoding="utf-8"))
+              print("OK", path)
+          EOF
+
+      - name: Compiler
+        run: |
+          xcodebuild \
+            -project ios/Bible.xcodeproj \
+            -target Bible \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            CODE_SIGNING_ALLOWED=NO \
+            build > build.log 2>&1 \
+          || { echo "::error::La compilation a échoué"; grep -E "error:" build.log | sort -u; exit 1; }
+          echo "Compilation réussie."
+          echo "Avertissements :"
+          grep -E "warning:" build.log | grep -v "appintentsmetadataprocessor" | sort -u | head -50 || true
+
+      - name: Conserver le journal de compilation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: journal-compilation
+          path: build.log
+          if-no-files-found: ignore
