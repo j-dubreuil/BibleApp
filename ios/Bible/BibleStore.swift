@@ -14,7 +14,9 @@ final class BibleStore {
     private(set) var loadError: String?
     private(set) var parallels: [Parallel] = []
 
-    var selectedTab: AppTab = .read
+    var selectedTab: AppTab = .home
+    /// Recherche lancée depuis l'accueil, reprise par l'onglet Rechercher.
+    var pendingSearch: String?
     var highlightedVerse: Int?
     var scrollRequest: ScrollRequest?
     /// Versets sélectionnés dans le chapitre affiché (numéros).
@@ -242,7 +244,7 @@ final class BibleStore {
 
     // MARK: - Interne
 
-    private var previousPosition: Position? {
+    var previousPosition: Position? {
         if position.chapter > 1 {
             return Position(bookCode: position.bookCode, chapter: position.chapter - 1)
         }
@@ -251,7 +253,7 @@ final class BibleStore {
         return Position(bookCode: previous.code, chapter: previous.chapterCount)
     }
 
-    private var nextPosition: Position? {
+    var nextPosition: Position? {
         guard let index = books.firstIndex(where: { $0.code == position.bookCode }) else { return nil }
         if position.chapter < books[index].chapterCount {
             return Position(bookCode: position.bookCode, chapter: position.chapter + 1)

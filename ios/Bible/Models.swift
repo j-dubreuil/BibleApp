@@ -173,5 +173,5 @@ struct CompareRequest: Identifiable {
 }
 
 enum AppTab: Hashable {
-    case read, search, parallels, traditions
+    case home, read, search, parallels, traditions
 }

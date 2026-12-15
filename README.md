@@ -22,6 +22,10 @@ Pour la Torah, seuls les cinq livres (Genèse à Deutéronome) sont importés.
 
 ## Fonctionnalités
 
+**Accueil et apparence (comme la version web)**
+- **Onglet Accueil**, ouvert au lancement : verset du jour (le même pour tous ce jour-là, dans la traduction choisie ; copie et partage), reprise de la lecture, recherche directe, récit commun du jour, accès aux traditions, à la frise, aux canons et à l'explication Bible, Torah et Coran.
+- Style inspiré des manuscrits enluminés : barres bleu lapis, ouverture de chapitre avec grand numéro et initiale dorée, numéros de verset en rouge dans la marge, liens vers le chapitre précédent et suivant par leur nom. Police de lecture : la serif du système (New York). Mode sombre automatique.
+
 **Lecture et recherche (v1)**
 - Lecture chapitre par chapitre, navigation par livre, choix de la traduction, taille du texte.
 - Recherche plein texte sans tenir compte des accents ni des ligatures, ou par expression exacte entre guillemets.
@@ -127,7 +131,10 @@ data-tools/
   translations.json    textes à intégrer, avec la tradition d'où vient chacun
 ios/Bible/
   (Bible.xcodeproj)           le projet Xcode, qui inclut tout le dossier ios/Bible/
-  BibleApp.swift              point d'entrée, onglets Lire / Rechercher / Récits communs / Traditions
+  BibleApp.swift              point d'entrée, onglets Accueil / Lire / Rechercher / Récits / Traditions
+  HomeView.swift              onglet Accueil
+  BibleStore+Home.swift       verset et récit commun du jour
+  Theme.swift                 couleurs, polices, style des barres de navigation
   BibleStore.swift            état : traduction, position, sélection, parallèles, noms
   BibleDatabase.swift         accès SQLite
   Models.swift                types : Passage, Parallel, Translation…

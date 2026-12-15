@@ -14,46 +14,58 @@ struct ReaderView: View {
                 ScrollView {
                     // VStack (et non LazyVStack) : un chapitre est court, et le
                     // défilement vers un verset précis est ainsi fiable.
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text(store.title)
-                            .font(.system(.largeTitle, design: .serif).bold())
+                    VStack(spacing: 0) {
+                        chapterHeader
                             .id(0)
 
-                        parallelChips
+                        VStack(alignment: .leading, spacing: 12) {
+                            parallelChips
 
-                        if let note = store.psalmNumberingNote {
-                            Button {
-                                showingCanonInfo = true
-                            } label: {
-                                Label(note, systemImage: "number")
-                                    .font(.footnote)
-                                    .multilineTextAlignment(.leading)
+                            if let note = store.psalmNumberingNote {
+                                Button {
+                                    showingCanonInfo = true
+                                } label: {
+                                    Label(note, systemImage: "number")
+                                        .font(.footnote)
+                                        .multilineTextAlignment(.leading)
+                                        .padding(10)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        .background(Theme.gold.opacity(0.1), in: RoundedRectangle(cornerRadius: 10))
+                                }
+                                .buttonStyle(.plain)
                             }
-                            .buttonStyle(.plain)
-                            .foregroundStyle(.secondary)
-                        }
 
-                        if store.selectedVerses.isEmpty {
-                            Text("Touchez des versets pour les sélectionner et voir les récits en commun avec la Torah et le Coran.")
-                                .font(.footnote)
-                                .foregroundStyle(.secondary)
-                        }
+                            VStack(alignment: .leading, spacing: 2) {
+                                ForEach(Array(store.verses.enumerated()), id: \.element.id) { index, verse in
+                                    VerseRow(verse: verse,
+                                             fontSize: fontSize,
+                                             isHighlighted: verse.number == store.highlightedVerse,
+                                             isSelected: store.selectedVerses.contains(verse.number),
+                                             isFirst: index == 0,
+                                             reference: "\(store.title):\(verse.number) (\(store.translationID))")
+                                        .id(verse.number)
+                                        .onTapGesture { store.toggleSelection(verse.number) }
+                                }
+                            }
 
-                        ForEach(store.verses) { verse in
-                            VerseRow(verse: verse,
-                                     fontSize: fontSize,
-                                     isHighlighted: verse.number == store.highlightedVerse,
-                                     isSelected: store.selectedVerses.contains(verse.number),
-                                     reference: "\(store.title):\(verse.number) (\(store.translationID))")
-                                .id(verse.number)
-                                .onTapGesture { store.toggleSelection(verse.number) }
+                            if store.selectedVerses.isEmpty {
+                                Divider().padding(.top, 8)
+                                Text("Touchez des versets pour les sélectionner : vous verrez les récits que la Torah et le Coran partagent avec eux.")
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
+                        .padding(18)
+                        .background(Theme.vellum, in: RoundedRectangle(cornerRadius: 14))
+                        .shadow(color: Theme.lapisDeep.opacity(0.15), radius: 14, y: 10)
+                        .padding(.horizontal)
+                        .padding(.top, -24)
 
                         chapterNavigation
-                            .padding(.top, 24)
+                            .padding()
                     }
-                    .padding()
                 }
+                .background(Theme.mist)
                 .onChange(of: store.scrollRequest) { _, request in
                     guard let request else { return }
                     withAnimation {
@@ -101,6 +113,35 @@ struct ReaderView: View {
         }
     }
 
+    /// Ouverture du chapitre : nom du livre, grand numéro, traduction, sur un bandeau lapis.
+    private var chapterHeader: some View {
+        VStack(spacing: 4) {
+            Button {
+                showingBooks = true
+            } label: {
+                Text(store.currentBook?.name ?? "")
+                    .font(Theme.serif(24).italic())
+                    .foregroundStyle(Theme.goldLight)
+            }
+            .buttonStyle(.plain)
+            Text("\(store.position.chapter)")
+                .font(Theme.serif(80))
+                .foregroundStyle(Theme.onLapis)
+                .accessibilityLabel("Chapitre \(store.position.chapter)")
+            Text(store.currentTranslation?.name ?? "")
+                .font(.footnote)
+                .foregroundStyle(Theme.onLapis.opacity(0.75))
+            Rectangle()
+                .fill(Theme.gold)
+                .frame(width: 72, height: 2)
+                .padding(.top, 14)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 14)
+        .padding(.bottom, 50)
+        .background(LinearGradient(colors: [Theme.lapis, Theme.lapisDeep], startPoint: .top, endPoint: .bottom))
+    }
+
     /// Thèmes parallèles qui concernent le chapitre affiché.
     @ViewBuilder
     private var parallelChips: some View {
@@ -142,39 +183,54 @@ struct ReaderView: View {
                 Label("Récits communs", systemImage: "arrow.left.arrow.right")
             }
             .buttonStyle(.borderedProminent)
+            .tint(Theme.gold)
+            .foregroundStyle(Color(light: 0x1B1608, dark: 0x1B1608))
             Button {
                 store.selectedVerses = []
             } label: {
                 Image(systemName: "xmark.circle.fill")
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Theme.onLapis.opacity(0.7))
             }
             .accessibilityLabel("Annuler la sélection")
         }
         .padding(.horizontal)
         .padding(.vertical, 10)
-        .background(.bar)
+        .foregroundStyle(Theme.onLapis)
+        .tint(Theme.goldLight)
+        .background(Theme.lapisDeep)
     }
 
     private var chapterNavigation: some View {
-        HStack {
-            Button {
-                store.goToPreviousChapter()
-            } label: {
-                Label("Précédent", systemImage: "chevron.left")
+        HStack(spacing: 10) {
+            if let previous = store.previousPosition {
+                chapterLink("Chapitre précédent", store.positionTitle(previous), alignment: .leading) {
+                    store.goToPreviousChapter()
+                }
+            } else {
+                Spacer().frame(maxWidth: .infinity)
             }
-            .disabled(!store.hasPreviousChapter)
-
-            Spacer()
-
-            Button {
-                store.goToNextChapter()
-            } label: {
-                Label("Suivant", systemImage: "chevron.right")
-                    .labelStyle(TrailingIconLabelStyle())
+            if let next = store.nextPosition {
+                chapterLink("Chapitre suivant", store.positionTitle(next), alignment: .trailing) {
+                    store.goToNextChapter()
+                }
+            } else {
+                Spacer().frame(maxWidth: .infinity)
             }
-            .disabled(!store.hasNextChapter)
         }
-        .buttonStyle(.bordered)
+    }
+
+    private func chapterLink(_ label: String, _ title: String, alignment: HorizontalAlignment,
+                             action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(alignment: alignment, spacing: 2) {
+                Text(label).font(.footnote).foregroundStyle(.secondary)
+                Text(title).font(Theme.serif(19)).foregroundStyle(Theme.accent)
+            }
+            .frame(maxWidth: .infinity, alignment: alignment == .leading ? .leading : .trailing)
+            .padding(14)
+            .background(Theme.vellum, in: RoundedRectangle(cornerRadius: 14))
+        }
+        .buttonStyle(.plain)
     }
 
     @ToolbarContentBuilder
@@ -223,48 +279,47 @@ struct VerseRow: View {
     let fontSize: Double
     let isHighlighted: Bool
     var isSelected: Bool = false
+    /// Premier verset du chapitre : numéro masqué, grande initiale dorée.
+    var isFirst: Bool = false
     let reference: String
 
     var body: some View {
-        Text(attributedText)
+        HStack(alignment: .firstTextBaseline, spacing: 0) {
+            // Numéro en rouge dans la marge, comme les repères des copistes.
+            Text("\(verse.number)")
+                .font(.system(size: fontSize * 0.62, weight: .semibold).monospacedDigit())
+                .foregroundStyle(isSelected ? Color.primary : Theme.rubric)
+                .frame(width: fontSize * 1.7, alignment: .trailing)
+                .padding(.trailing, fontSize * 0.45)
+                .opacity(isFirst ? 0 : 1)
+                .accessibilityLabel("Verset \(verse.number)")
+            Group {
+                if isFirst {
+                    textWithInitial(verse.text, size: fontSize, initialColor: Theme.gold)
+                } else {
+                    Text(verse.text).font(Theme.serif(fontSize))
+                }
+            }
             .lineSpacing(fontSize * 0.3)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.vertical, 2)
-            .padding(.horizontal, isSelected ? 4 : 0)
-            .background(background, in: RoundedRectangle(cornerRadius: 6))
-            .contentShape(Rectangle())
-            .contextMenu {
-                Button("Copier le verset", systemImage: "doc.on.doc") {
-                    UIPasteboard.general.string = "« \(verse.text) » — \(reference)"
-                }
-                ShareLink(item: "« \(verse.text) » — \(reference)")
+        }
+        .padding(.vertical, 3)
+        .padding(.trailing, 6)
+        .background(background, in: RoundedRectangle(cornerRadius: 8))
+        .contentShape(Rectangle())
+        .contextMenu {
+            Button("Copier le verset", systemImage: "doc.on.doc") {
+                UIPasteboard.general.string = "« \(verse.text) » — \(reference)"
             }
-            .accessibilityAddTraits(isSelected ? .isSelected : [])
+            ShareLink(item: "« \(verse.text) » — \(reference)")
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
     private var background: Color {
-        if isSelected { return Color.accentColor.opacity(0.18) }
-        if isHighlighted { return Color.yellow.opacity(0.25) }
+        if isSelected { return Color(light: 0xFBEEC2, dark: 0x3A3418) }
+        if isHighlighted { return Color(light: 0xF6D97A, dark: 0x5E4C12).opacity(0.6) }
         return .clear
-    }
-
-    private var attributedText: AttributedString {
-        var number = AttributedString("\(verse.number) ")
-        number.font = .system(size: fontSize * 0.6, weight: .semibold)
-        number.foregroundColor = .secondary
-        number.baselineOffset = fontSize * 0.3
-
-        var body = AttributedString(verse.text)
-        body.font = .system(size: fontSize, design: .serif)
-        return number + body
-    }
-}
-
-private struct TrailingIconLabelStyle: LabelStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        HStack(spacing: 6) {
-            configuration.title
-            configuration.icon
-        }
     }
 }

@@ -39,6 +39,8 @@ struct SearchView: View {
             .autocorrectionDisabled()
             .textInputAutocapitalization(.never)
             // Recherche au fil de la frappe, avec un léger délai.
+            .onAppear(perform: takePendingSearch)
+            .onChange(of: store.pendingSearch) { _, _ in takePendingSearch() }
             .task(id: query + "|" + store.translationID) {
                 try? await Task.sleep(for: .milliseconds(250))
                 guard !Task.isCancelled else { return }
@@ -62,6 +64,13 @@ struct SearchView: View {
         } else if hits.isEmpty {
             ContentUnavailableView.search(text: query)
         }
+    }
+
+    /// Recherche lancée depuis l'accueil.
+    private func takePendingSearch() {
+        guard let pending = store.pendingSearch else { return }
+        query = pending
+        store.pendingSearch = nil
     }
 
     private func runSearch() {
