@@ -135,6 +135,7 @@ ios/Bible/
   HomeView.swift              onglet Accueil
   BibleStore+Home.swift       verset et récit commun du jour
   Theme.swift                 couleurs, polices, style des barres de navigation
+  Assets.xcassets/            icône de l'app (livre ouvert doré sur fond lapis, comme la version web)
   BibleStore.swift            état : traduction, position, sélection, parallèles, noms
   BibleDatabase.swift         accès SQLite
   Models.swift                types : Passage, Parallel, Translation…
