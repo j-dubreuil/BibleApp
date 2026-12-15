@@ -267,8 +267,9 @@ struct ReaderView: View {
                     }
                 }
             } label: {
-                Text(store.translationID)
+                Text(store.currentTranslation.map(store.languageBadge) ?? "")
                     .font(.subheadline.bold())
+                    .accessibilityLabel("Traduction : \(store.currentTranslation?.name ?? "")")
             }
         }
     }

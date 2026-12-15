@@ -50,6 +50,15 @@ extension BibleStore {
         return parallels[(Self.dayNumber(date) * 7 + 3) % parallels.count]
     }
 
+    /// Abréviation de la langue d'une traduction (FR, ENG, LAT), affichée dans le sélecteur.
+    /// Si deux traductions bibliques ont la même langue, on ajoute leur sigle pour les distinguer.
+    func languageBadge(_ translation: Translation) -> String {
+        let badges = ["fr": "FR", "en": "ENG", "la": "LAT", "he": "HÉB", "ar": "AR"]
+        let code = badges[translation.language] ?? translation.language.uppercased()
+        let same = bibleTranslations.filter { $0.language == translation.language }.count > 1
+        return same ? "\(code) \(translation.id)" : code
+    }
+
     func positionTitle(_ position: Position) -> String {
         "\(bookName(position.bookCode)) \(position.chapter)"
     }
