@@ -122,12 +122,12 @@ final class BibleDatabase {
         let sql = """
             SELECT v.id, v.book_code, COALESCE(n.name, f.name, v.book_code), v.chapter, v.verse, v.text
             FROM verses_fts
-            JOIN verses v ON v.id = verses_fts.rowid
+            CROSS JOIN verses v ON v.id = verses_fts.rowid
             JOIN translations t ON t.id = v.translation_id
             LEFT JOIN book_names n ON n.code = v.book_code AND n.lang = t.language
             LEFT JOIN book_names f ON f.code = v.book_code AND f.lang = 'fr'
             WHERE verses_fts MATCH ? AND v.translation_id = ?
-            ORDER BY v.id
+            ORDER BY verses_fts.rowid
             LIMIT ?
             """
         return try query(sql, bind: [.text(ftsQuery), .text(translationID), .int(limit)]) { s in
@@ -139,7 +139,7 @@ final class BibleDatabase {
     func searchCount(translationID: String, ftsQuery: String) throws -> Int {
         let sql = """
             SELECT count(*) FROM verses_fts
-            JOIN verses v ON v.id = verses_fts.rowid
+            CROSS JOIN verses v ON v.id = verses_fts.rowid
             WHERE verses_fts MATCH ? AND v.translation_id = ?
             """
         return try query(sql, bind: [.text(ftsQuery), .text(translationID)]) { s in int(s, 0) }.first ?? 0
