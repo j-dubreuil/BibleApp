@@ -80,6 +80,8 @@ struct TimelineEvent: Decodable, Identifiable, Hashable {
     let detail: String
     let kind: String
     let traditions: [String]
+    /// « torah » ou « coran » ; absent pour les événements du christianisme.
+    let corpus: String?
 
     var id: String { "\(year)-\(title)" }
 
@@ -88,7 +90,31 @@ struct TimelineEvent: Decodable, Identifiable, Hashable {
         case "separation": "arrow.triangle.branch"
         case "concile": "person.3"
         case "rapprochement": "arrow.triangle.merge"
+        case "texte": "book.closed"
+        case "evenement": "flag"
         default: "sparkle"
+        }
+    }
+
+    var filter: TimelineFilter {
+        switch corpus {
+        case "torah": .torah
+        case "coran": .quran
+        default: .christianity
+        }
+    }
+}
+
+/// Filtre de la frise chronologique.
+enum TimelineFilter: String, CaseIterable, Identifiable {
+    case all, christianity, torah, quran
+    var id: Self { self }
+    var label: String {
+        switch self {
+        case .all: "Tout"
+        case .christianity: "Christianisme"
+        case .torah: "Torah"
+        case .quran: "Coran"
         }
     }
 }

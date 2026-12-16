@@ -30,6 +30,11 @@ struct HomeView: View {
             .navigationTitle("Bible")
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(for: Parallel.self) { ParallelDetailView(parallel: $0) }
+            .navigationDestination(for: TraditionRoute.self) { route in
+                if let tradition = TraditionsData.bundled?.tradition(id: route.id) {
+                    TraditionDetailView(tradition: tradition)
+                }
+            }
             .sheet(isPresented: $showingIntro) { SharedStoriesIntroView() }
         }
     }
@@ -198,7 +203,7 @@ struct HomeView: View {
                     NavigationLink {
                         ChronologyView(data: data).navigationTitle("Frise chronologique")
                     } label: {
-                        discoverCard("calendar", "Frise chronologique", "Séparations et rapprochements des Églises")
+                        discoverCard("calendar", "Frise chronologique", "Histoire des Églises, de la Torah et du Coran")
                     }
                 }
                 NavigationLink {

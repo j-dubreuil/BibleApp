@@ -193,19 +193,42 @@ private struct Bullets: View {
 /// (Nommée ainsi pour ne pas entrer en conflit avec TimelineView de SwiftUI.)
 struct ChronologyView: View {
     let data: TraditionsData
+    @State private var filter: TimelineFilter = .all
+
+    private var events: [TimelineEvent] {
+        filter == .all ? data.timeline : data.timeline.filter { $0.filter == filter }
+    }
 
     var body: some View {
         List {
-            ForEach(data.timeline) { event in
+            Section {
+                Picker("Afficher", selection: $filter) {
+                    ForEach(TimelineFilter.allCases) { Text($0.label).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                .listRowSeparator(.hidden)
+            }
+            ForEach(events) { event in
                 HStack(alignment: .top, spacing: 12) {
-                    Text(event.label)
+                    // « J.-C. » ne doit pas être coupé au trait d'union
+                    Text(event.label.replacingOccurrences(of: "J.-C.", with: "J.\u{2011}C."))
                         .font(.subheadline.monospacedDigit().bold())
+                        .foregroundStyle(Theme.rubric)
+                        .multilineTextAlignment(.trailing)
                         .frame(width: 86, alignment: .trailing)
                     Image(systemName: event.symbol)
-                        .foregroundStyle(.tint)
+                        .foregroundStyle(Theme.gold)
                         .frame(width: 20)
                     VStack(alignment: .leading, spacing: 6) {
-                        Text(event.title).font(.headline)
+                        if event.filter != .christianity {
+                            Text(event.filter.label)
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(.secondary)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 2)
+                                .background(Theme.mist, in: Capsule())
+                        }
+                        Text(event.title).font(Theme.serif(18, weight: .semibold))
                         Text(event.detail).font(.callout).foregroundStyle(.secondary)
                         if !event.traditions.isEmpty {
                             ScrollView(.horizontal, showsIndicators: false) {

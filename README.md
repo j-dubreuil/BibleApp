@@ -56,6 +56,7 @@ La Bible, la Torah et le Coran ne datent pas des mêmes époques et ne se corres
   - mouvements protestants plus récents : baptistes, méthodistes, pentecôtistes, évangéliques ;
   - **groupes dont l'appartenance au christianisme est débattue** : Témoins de Jéhovah, Église de Jésus-Christ des saints des derniers jours. Leur fiche présente les deux points de vue côte à côte : comment ils se décrivent, et pourquoi la plupart des Églises ne les reconnaissent pas comme chrétiens.
 - **Frise chronologique** : 18 dates, de Nicée (325) à la déclaration catholique-luthérienne de 1999, avec les séparations (451, 1054, 1517, 1534…) et les rapprochements (1948, 1965…).
+- **Torah et Coran dans la frise** : 16 dates sur l'histoire de ces textes (mise par écrit de la Torah, Septante, Mishna, révélation du Coran selon la tradition musulmane, Hégire, Coran d'Othman, plus anciens manuscrits, premières traductions et éditions imprimées, traductions utilisées par l'app). Filtre Tout / Christianisme / Torah / Coran ; chaque date porte l'étiquette de son texte. Dates vérifiées le 16 déc. 2026.
 - **Liens avec la lecture** :
   - dans la liste des livres, une étiquette « Deutérocanonique » sur Tobie, Judith, Sagesse, Maccabées…, et un écran qui explique pourquoi certaines Bibles ont plus de livres (66, 73, davantage chez les orthodoxes, 81 chez les Éthiopiens) ;
   - dans le menu des traductions, la tradition d'où vient chacune (ex. « Bible latine de l'Église catholique ») ;
