@@ -10,7 +10,7 @@ App iOS en SwiftUI pour lire la Bible en français, anglais et latin, la parcour
 | Bible | World English Bible (anglais) | WEB | eBible.org `eng-web` | Domaine public |
 | Bible | Vulgate clémentine (latin) | VUC | eBible.org `latVUC` | Domaine public |
 | Torah | Texte hébreu, Codex de Leningrad | HBO | eBible.org `hboWLC` | Domaine public |
-| Torah | JPS 1917 (traduction juive anglaise) | JPS | eBible.org `engjps` | Domaine public |
+| Torah | JPS 1917 (traduction anglaise de référence pour les lecteurs juifs) | JPS | eBible.org `engjps` | Domaine public |
 | Coran | Texte arabe vérifié | QAR | tanzil.net (« Simple ») | CC BY 3.0 : citer Tanzil, lien vers tanzil.net, texte non modifié |
 | Coran | Pickthall 1930 (anglais) | QPK | tanzil.net/trans `en.pickthall` | Traduction du domaine public ; **fichier Tanzil réservé à un usage non commercial** |
 

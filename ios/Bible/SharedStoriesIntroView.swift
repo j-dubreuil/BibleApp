@@ -14,7 +14,7 @@ struct SharedStoriesIntroView: View {
 
                     IntroSection(title: "Ce que fait l'app", symbol: "checkmark.circle", tint: .blue, points: [
                         "Elle rapproche des passages qui parlent du même personnage ou du même récit.",
-                        "La Torah correspond aux cinq premiers livres de la Bible (Genèse à Deutéronome) : pour ces livres, l'app montre le même passage en hébreu et dans une traduction juive.",
+                        "La Torah correspond aux cinq premiers livres de la Bible (Genèse à Deutéronome) : pour ces livres, l'app montre le même passage en hébreu et dans sa traduction anglaise de référence pour les lecteurs juifs (JPS 1917).",
                         "Chaque thème indique l'époque racontée et l'époque où chaque texte a été mis par écrit.",
                     ])
 
