@@ -80,7 +80,7 @@ struct TimelineEvent: Decodable, Identifiable, Hashable {
     let detail: String
     let kind: String
     let traditions: [String]
-    /// « torah » ou « coran » ; absent pour les événements du christianisme.
+    /// « torah » (judaïsme) ou « coran » (islam) ; absent pour les événements du christianisme.
     let corpus: String?
 
     var id: String { "\(year)-\(title)" }
@@ -113,8 +113,8 @@ enum TimelineFilter: String, CaseIterable, Identifiable {
         switch self {
         case .all: "Tout"
         case .christianity: "Christianisme"
-        case .torah: "Torah"
-        case .quran: "Coran"
+        case .torah: "Judaïsme"
+        case .quran: "Islam"
         }
     }
 }

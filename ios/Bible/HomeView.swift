@@ -203,7 +203,7 @@ struct HomeView: View {
                     NavigationLink {
                         ChronologyView(data: data).navigationTitle("Frise chronologique")
                     } label: {
-                        discoverCard("calendar", "Frise chronologique", "Histoire des Églises, de la Torah et du Coran")
+                        discoverCard("calendar", "Frise chronologique", "Christianisme, judaïsme et islam : textes et séparations")
                     }
                 }
                 NavigationLink {
