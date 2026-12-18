@@ -1,0 +1,153 @@
+name: Publier sur TestFlight
+
+# Construit l'app iPhone avec sa base de textes, la signe et l'envoie sur
+# App Store Connect, d'où elle s'installe avec l'app TestFlight. Aucun Mac n'est
+# nécessaire de votre côté.
+#
+# Se lance quand une version est publiée dans l'onglet Releases (étiquette vX.Y),
+# ou à la main (onglet Actions › Publier sur TestFlight › Run workflow).
+#
+# Secrets à créer dans le dépôt (Settings › Secrets and variables › Actions),
+# voir le README, section « Publier sur TestFlight » :
+#   APPLE_TEAM_ID                  identifiant d'équipe Apple Developer (10 caractères)
+#   APP_STORE_CONNECT_KEY_ID       identifiant de la clé d'API App Store Connect
+#   APP_STORE_CONNECT_ISSUER_ID    identifiant de l'émetteur (Issuer ID)
+#   APP_STORE_CONNECT_PRIVATE_KEY  contenu du fichier AuthKey_XXXX.p8
+# Variable facultative (même page, onglet Variables) :
+#   BUNDLE_ID                      identifiant de l'app (sinon celui du projet)
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  testflight:
+    name: Compiler, signer et envoyer sur TestFlight
+    runs-on: macos-latest
+    timeout-minutes: 60
+    env:
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+      BUNDLE_ID: ${{ vars.BUNDLE_ID }}
+
+    steps:
+      - name: Vérifier que le compte Apple est configuré
+        id: config
+        run: |
+          missing=""
+          for name in TEAM_ID KEY_ID ISSUER_ID PRIVATE_KEY; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::warning::Publication TestFlight ignorée : secrets manquants ($missing). Voir le README, section « Publier sur TestFlight »."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Récupérer le code
+        if: steps.config.outputs.ready == 'true'
+        uses: actions/checkout@v4
+
+      - name: Télécharger les textes sources
+        if: steps.config.outputs.ready == 'true'
+        working-directory: data-tools
+        run: |
+          mkdir -p sources
+          get() { curl -fsSL --retry 4 --retry-delay 5 -A "BibleApp (GitHub Actions)" -o "sources/$1" "$2"; echo "✓ $1"; }
+          for id in fraLSG eng-web latVUC hboWLC engjps; do
+            get "${id}_vpl.zip" "https://ebible.org/Scriptures/${id}_vpl.zip"
+          done
+          get quran-simple.txt "https://tanzil.net/pub/download/index.php?quranType=simple&outType=txt-2&agree=true"
+          # Traduction facultative (fichier Tanzil réservé à un usage non commercial)
+          get en.pickthall.txt "https://tanzil.net/trans/?transID=en.pickthall&type=txt-2" || echo "::warning::Pickthall non téléchargée"
+
+      - name: Construire bible.sqlite et l'intégrer à l'app
+        if: steps.config.outputs.ready == 'true'
+        working-directory: data-tools
+        run: |
+          python3 build_bible_db.py translations.json ../ios/Bible/bible.sqlite
+          ls -lh ../ios/Bible/bible.sqlite
+
+      - name: Préparer la clé d'API et les numéros de version
+        if: steps.config.outputs.ready == 'true'
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s\n' "$PRIVATE_KEY" > "$RUNNER_TEMP/keys/AuthKey_${KEY_ID}.p8"
+          echo "KEY_PATH=$RUNNER_TEMP/keys/AuthKey_${KEY_ID}.p8" >> "$GITHUB_ENV"
+          # Numéro de compilation : doit augmenter à chaque envoi sur App Store Connect
+          echo "BUILD_NUMBER=${{ github.run_number }}" >> "$GITHUB_ENV"
+          # Numéro de version : celui de l'étiquette (v1.1 → 1.1), sinon celui du projet
+          tag="${{ github.event.release.tag_name }}"
+          if [ -n "$tag" ]; then echo "MARKETING=${tag#v}" >> "$GITHUB_ENV"; fi
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>${TEAM_ID}</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict>
+          </plist>
+          PLIST
+
+      - name: Version de Xcode
+        if: steps.config.outputs.ready == 'true'
+        run: xcodebuild -version
+
+      - name: Compiler et signer l'archive
+        if: steps.config.outputs.ready == 'true'
+        run: |
+          extra=()
+          [ -n "$BUNDLE_ID" ] && extra+=("PRODUCT_BUNDLE_IDENTIFIER=$BUNDLE_ID")
+          [ -n "$MARKETING" ] && extra+=("MARKETING_VERSION=$MARKETING")
+          xcodebuild \
+            -project ios/Bible.xcodeproj \
+            -scheme Bible \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Bible.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$KEY_ID" \
+            -authenticationKeyIssuerID "$ISSUER_ID" \
+            DEVELOPMENT_TEAM="$TEAM_ID" \
+            CODE_SIGN_STYLE=Automatic \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            "${extra[@]}" \
+            archive > archive.log 2>&1 \
+          || { echo "::error::L'archivage a échoué"; grep -E "error:|Error" archive.log | sort -u | head -40; exit 1; }
+          echo "Archive prête."
+
+      - name: Exporter et envoyer sur App Store Connect
+        if: steps.config.outputs.ready == 'true'
+        run: |
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/Bible.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$KEY_ID" \
+            -authenticationKeyIssuerID "$ISSUER_ID" > export.log 2>&1 \
+          || { echo "::error::L'envoi a échoué"; grep -E "error:|Error" export.log | sort -u | head -40; exit 1; }
+          echo "Envoyé sur App Store Connect (compilation n° $BUILD_NUMBER). Le traitement par Apple prend en général 10 à 30 minutes, puis la version apparaît dans TestFlight."
+
+      - name: Conserver les journaux
+        if: always() && steps.config.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: journaux-testflight
+          path: |
+            archive.log
+            export.log
+          if-no-files-found: ignore
+
+      - name: Effacer la clé d'API
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"

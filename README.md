@@ -119,7 +119,30 @@ Le dépôt contient un projet Xcode prêt à l'emploi : `ios/Bible.xcodeproj` (X
 
 À chaque envoi sur la branche `main`, GitHub compile l'app sur un Mac, pour le simulateur iOS (`.github/workflows/build.yml`). Le résultat est visible dans l'onglet **Actions** du dépôt : une coche verte si tout compile, une croix rouge avec la liste des erreurs sinon. Le journal complet est téléchargeable avec chaque exécution (« journal-compilation »).
 
-Cette compilation vérifie le code, mais elle ne publie rien et ne signe pas l'app. La base `bible.sqlite` n'est pas versionnée : l'app compilée sur GitHub s'ouvre donc sur le message « Bible indisponible ». C'est normal.
+Cette compilation vérifie le code, mais elle ne publie rien et ne signe pas l'app (pour cela, voir « Publier sur TestFlight » ci-dessous). La base `bible.sqlite` n'est pas versionnée : l'app compilée sur GitHub s'ouvre donc sur le message « Bible indisponible ». C'est normal.
+
+## Publier sur TestFlight (sans Mac)
+
+Le workflow `.github/workflows/testflight.yml` construit la base des textes, l'intègre à l'app, compile et signe l'app sur un Mac de GitHub, puis l'envoie sur App Store Connect. On l'installe ensuite sur iPhone avec l'app **TestFlight**. Il se lance quand une version est publiée dans l'onglet **Releases** (étiquette `vX.Y`, qui devient le numéro de version), ou à la main : onglet **Actions** › *Publier sur TestFlight* › *Run workflow*. Tant que les secrets ci-dessous manquent, il s'arrête aussitôt avec un simple avertissement.
+
+**À faire une fois :**
+
+1. **Compte développeur** : adhérer à l'Apple Developer Program (environ 99 € par an) sur https://developer.apple.com/programs/ . Notez votre **Team ID** (10 caractères), visible dans *Membership details*.
+2. **Fiche de l'app** : dans https://appstoreconnect.apple.com › *Apps* › *+* › *New App*, plateforme iOS, nom, langue principale français, et un **Bundle ID** définitif (par exemple `fr.votrenom.bible`), à créer au besoin dans *Certificates, Identifiers & Profiles* › *Identifiers*.
+3. **Clé d'API** : dans App Store Connect › *Users and Access* › *Integrations* › *App Store Connect API*, créez une clé avec le rôle **Admin** (nécessaire pour que la compilation crée elle-même certificats et profils). Notez son **Key ID** et l'**Issuer ID** affiché au-dessus, et téléchargez le fichier `AuthKey_XXXX.p8` (téléchargeable une seule fois).
+4. **Secrets GitHub** : dans ce dépôt, *Settings* › *Secrets and variables* › *Actions* › *New repository secret* :
+
+   | Nom | Valeur |
+   |---|---|
+   | `APPLE_TEAM_ID` | le Team ID |
+   | `APP_STORE_CONNECT_KEY_ID` | le Key ID |
+   | `APP_STORE_CONNECT_ISSUER_ID` | l'Issuer ID |
+   | `APP_STORE_CONNECT_PRIVATE_KEY` | tout le contenu du fichier `.p8`, lignes `BEGIN` et `END` comprises |
+
+   Puis, onglet *Variables* › *New repository variable* : `BUNDLE_ID` = le Bundle ID de l'étape 2 (sinon c'est l'identifiant provisoire du projet, `io.github.j-dubreuil.bibleapp`, qui est utilisé).
+5. **Testeurs** : une fois la première compilation traitée par Apple (10 à 30 minutes après l'envoi), ajoutez-vous dans App Store Connect › votre app › *TestFlight* › *Internal Testing*, puis installez l'app TestFlight sur l'iPhone et acceptez l'invitation.
+
+L'app déclare ne pas utiliser de chiffrement soumis à déclaration (`ITSAppUsesNonExemptEncryption = NO`) : aucune question d'export à chaque envoi. Chaque envoi reçoit un numéro de compilation croissant (le numéro d'exécution GitHub).
 
 ## Organisation du code
 
